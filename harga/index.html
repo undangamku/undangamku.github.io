@@ -6,51 +6,52 @@
 <title>Paket &amp; harga undangan digital</title>
 <meta name="description" content="Tiga paket undangan digital, sekali bayar untuk 12 bulan. Pesan lewat WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;min-width:0}
   [hidden]{display:none!important}
-  body{margin:0;background:#F4EFE6;color:#2B2219;font:15px/1.55 Lato,system-ui,sans-serif}
+  ::selection{background:#142378;color:#fff}
+  body{margin:0;background:linear-gradient(#E5B95F,rgba(229,185,95,.86) 22%,rgba(229,185,95,.86) 74%,#E5B95F) 50% 0/max(1500px,100vw) max(652px,43.5vw),url(../demo/assets/karya/deco-hitam/lebar.webp) 50% 0/max(1500px,100vw) max(652px,43.5vw) #E5B95F;color:#101C6B;font:15px/1.55 "Hanken Grotesk",system-ui,sans-serif}
   a{color:inherit}
   .bungkus{max-width:1080px;margin:0 auto;padding:0 18px}
   header{text-align:center;padding:46px 18px 18px}
-  h1{font:600 clamp(32px,6vw,46px)/1.08 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
-  h2{font:600 30px/1.15 "Cormorant Garamond",Georgia,serif;margin:46px 0 14px;text-align:center}
-  .sub{margin:0 auto;max-width:560px;color:#6E5C49}
+  h1{font:400 clamp(28px,5.3vw,40px)/1.08 Gloock,Georgia,serif;margin:0 0 8px}
+  h2{font:400 26px/1.15 Gloock,Georgia,serif;margin:46px 0 14px;text-align:center}
+  .sub{margin:0 auto;max-width:560px;color:#2A346F}
   .nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-  .nav a{padding:8px 15px;border-radius:999px;border:1px solid #CDBB9C;text-decoration:none;font-size:13.5px;font-weight:700;background:#FFFDF9}
+  .nav a{padding:8px 15px;border-radius:999px;border:1px solid #8F97C4;text-decoration:none;font-size:13.5px;font-weight:700;background:#FFFFFF}
   .promo{max-width:620px;margin:16px auto 0;background:#9E1B1F;color:#fff;border-radius:12px;padding:10px 14px;text-align:center;font-weight:700}
   .kartu-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;align-items:stretch}
-  .kartu{position:relative;background:#FFFDF9;border:1px solid #E6DCC8;border-radius:18px;padding:24px 20px 20px;display:flex;flex-direction:column}
-  .kartu.populer{border:2px solid #2B3520;box-shadow:0 18px 40px rgba(40,30,15,.12)}
-  .pita{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#2B3520;color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
-  .kartu h3{font:600 28px/1 "Cormorant Garamond",Georgia,serif;margin:0}
-  .untuk{color:#6E5C49;font-size:13.5px;margin:6px 0 12px;min-height:2.6em}
-  .harga{font:700 30px/1 Lato,sans-serif;margin:0}
-  .harga s{display:block;font-size:14px;font-weight:400;color:#6E5C49;margin-bottom:4px}
+  .kartu{position:relative;background:#FFFFFF;border:1px solid #D5DAF0;border-radius:18px;padding:24px 20px 20px;display:flex;flex-direction:column}
+  .kartu.populer{border:2px solid #142378;box-shadow:0 18px 40px rgba(16,28,107,.12)}
+  .pita{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#142378;color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .kartu h3{font:400 24px/1 Gloock,Georgia,serif;margin:0}
+  .untuk{color:#2A346F;font-size:13.5px;margin:6px 0 12px;min-height:2.6em}
+  .harga{font:700 30px/1 "Hanken Grotesk",system-ui,sans-serif;margin:0}
+  .harga s{display:block;font-size:14px;font-weight:400;color:#2A346F;margin-bottom:4px}
   .kartu ul{list-style:none;padding:0;margin:16px 0 18px;flex:1}
-  .kartu li{padding:5px 0 5px 24px;position:relative;font-size:14px;border-bottom:1px dashed #EFE6D6}
-  .kartu li::before{content:"✓";position:absolute;left:2px;color:#4E6B3A;font-weight:700}
-  .t{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;background:#2B3520;color:#fff}
-  .t.garis{background:#fff;color:#2B3520;border:1px solid #2B3520}
+  .kartu li{padding:5px 0 5px 24px;position:relative;font-size:14px;border-bottom:1px dashed #D5DAF0}
+  .kartu li::before{content:"✓";position:absolute;left:2px;color:#142378;font-weight:700}
+  .t{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;background:#142378;color:#fff}
+  .t.garis{background:#fff;color:#142378;border:1px solid #142378}
   .t.wa{background:#167A40}
-  .gulir{overflow-x:auto;border-top:1px solid #EFE6D6}
+  .gulir{overflow-x:auto;border-top:1px solid #D5DAF0}
   table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
-  th,td{padding:10px 12px;border-bottom:1px solid #EFE6D6;text-align:center;vertical-align:top}
+  th,td{padding:10px 12px;border-bottom:1px solid #D5DAF0;text-align:center;vertical-align:top}
   th:first-child,td:first-child{text-align:left;width:38%}
-  thead th{font:600 20px "Cormorant Garamond",Georgia,serif;background:#F7F1E6}
-  td.ya{color:#4E6B3A;font-weight:700} td.tidak{color:#6E5C49}
-  .status{font-size:14px;color:#2F6B3D;font-weight:700;min-height:20px;margin:14px 0 0;text-align:center}
-  .bayar{text-align:center;color:#6E5C49;font-size:14px;margin:22px 0 26px}
+  thead th{font:400 17px Gloock,Georgia,serif;background:#F1F3FC}
+  td.ya{color:#142378;font-weight:700} td.tidak{color:#2A346F}
+  .status{font-size:14px;color:#142378;font-weight:700;min-height:20px;margin:14px 0 0;text-align:center}
+  .bayar{text-align:center;color:#2A346F;font-size:14px;margin:22px 0 26px}
   .lipatan{max-width:760px;margin:0 auto}
   .tambahan{list-style:none;margin:0;padding:0 16px 12px}
-  .tambahan li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px dashed #EFE6D6}
-  .tambahan small{display:block;font-weight:400;color:#6E5C49;font-size:12.5px}
+  .tambahan li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px dashed #D5DAF0}
+  .tambahan small{display:block;font-weight:400;color:#2A346F;font-size:12.5px}
   .tambahan b{white-space:nowrap;text-align:right}
-  details.tj{background:#FFFDF9;border:1px solid #E6DCC8;border-radius:12px;margin:0 auto 10px;max-width:720px}
+  details.tj{background:#FFFFFF;border:1px solid #D5DAF0;border-radius:12px;margin:0 auto 10px;max-width:720px}
   details.tj summary{cursor:pointer;padding:13px 16px;font-weight:700}
-  details.tj p{margin:0;padding:0 16px 14px;color:#5d4e3d}
-  footer{text-align:center;color:#6E5C49;font-size:13px;padding:34px 18px 50px}
+  details.tj p{margin:0;padding:0 16px 14px;color:#2A346F}
+  footer{text-align:center;color:#2A346F;font-size:13px;padding:34px 18px 50px}
   @media (max-width:860px){
     .kartu-wrap{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto;gap:22px}
     .untuk{min-height:0}
@@ -76,14 +77,14 @@
   </div>
   <section class="kontak" aria-label="Pesan atau tanya">
   <style>
-    .kontak{max-width:760px;margin:34px auto 0;padding:24px 20px;text-align:center;background:#2B3520;color:#F6F1E4;border-radius:18px}
-    .kontak h2{font:600 clamp(26px,5vw,32px)/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 4px;color:inherit}
-    .kontak p{margin:0 0 16px;color:#DCE3D3}
+    .kontak{max-width:760px;margin:34px auto 0;padding:24px 20px;text-align:center;background:#fff;color:#101C6B;border-radius:18px}
+    .kontak h2{font:400 clamp(22px,4.4vw,28px)/1.15 Gloock,Georgia,serif;margin:0 0 4px;color:inherit}
+    .kontak p{margin:0 0 16px;color:#2A346F}
     .kontak div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-    .kontak a{display:inline-flex;align-items:center;gap:10px;flex:1 1 230px;max-width:300px;justify-content:center;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700;line-height:1.25;text-align:left;background:#fff;color:#2B3520}
+    .kontak a{display:inline-flex;align-items:center;gap:10px;flex:1 1 230px;max-width:300px;justify-content:center;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700;line-height:1.25;text-align:left;background:#fff;color:#142378;border:1px solid #142378}
     .kontak a small{display:block;font-weight:400;font-size:12.5px}
-    .kontak a.wa{background:#167A40;color:#fff}
-    .kontak a:focus-visible{outline:3px solid #E3BE85;outline-offset:3px}
+    .kontak a.wa{background:#167A40;border-color:#167A40;color:#fff}
+    .kontak a:focus-visible{outline:3px solid #142378;outline-offset:3px}
     .kontak svg{flex:none}
   </style>
   <h2>Mau pesan atau tanya dulu?</h2>
@@ -139,10 +140,10 @@
 
   $("#bayar").textContent = H.pembayaran || "";
   (H.tanyaJawab || []).forEach(([t, j]) => $("#tj").append(el("details", { class: "tj" }, el("summary", {}, t), el("p", {}, j))));
-  if (MEREK.nama) $("#kaki").prepend(el("strong", { style: "display:block;color:#2B2219;margin-bottom:4px" }, MEREK.nama));
+  if (MEREK.nama) $("#kaki").prepend(el("strong", { style: "display:block;color:#101C6B;margin-bottom:4px" }, MEREK.nama));
 })();
 </script>
-<footer style="background:#2B3520;color:#DCE3D3;text-align:center;padding:26px 18px 34px;font:14.5px/1.6 Lato,system-ui,sans-serif">
+<footer style="background:#142378;color:#E9EDFF;text-align:center;padding:26px 18px 34px;font:14.5px/1.6 "Hanken Grotesk",system-ui,sans-serif">
   <nav aria-label="Kaki halaman"><a href="../" style="display:inline-block;padding:8px 10px;color:inherit">Beranda</a><a href="../katalog/" style="display:inline-block;padding:8px 10px;color:inherit">Desain</a><a href="../harga/" style="display:inline-block;padding:8px 10px;color:inherit">Harga</a><a href="../coba/" style="display:inline-block;padding:8px 10px;color:inherit">Coba</a><a href="../pesan/" style="display:inline-block;padding:8px 10px;color:inherit">Pesan</a><a href="../data/" style="display:inline-block;padding:8px 10px;color:inherit">Isi data</a><a href="../syarat/" style="display:inline-block;padding:8px 10px;color:inherit">Syarat &amp; ketentuan</a></nav>
   <p style="margin:8px 0 0">Nama dan acara di undangan contoh hanya rekaan. Foto pasangannya dibuat dengan AI.</p>
 </footer>
