@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paket &amp; Harga Undangan Digital</title>
+<meta name="description" content="Pilih paket undangan digital, tambahkan layanan yang Anda perlukan, dan pesan langsung lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;min-width:0}
+  [hidden]{display:none!important}
+  body{margin:0;background:#F4EFE6;color:#2B2219;font:15px/1.55 Lato,system-ui,sans-serif}
+  a{color:inherit}
+  .bungkus{max-width:1080px;margin:0 auto;padding:0 18px}
+  header{text-align:center;padding:46px 18px 18px}
+  h1{font:600 clamp(32px,6vw,46px)/1.08 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+  h2{font:600 30px/1.15 "Cormorant Garamond",Georgia,serif;margin:46px 0 14px;text-align:center}
+  .sub{margin:0 auto;max-width:560px;color:#6E5C49}
+  .nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .nav a{padding:8px 15px;border-radius:999px;border:1px solid #CDBB9C;text-decoration:none;font-size:13.5px;font-weight:700;background:#FFFDF9}
+  .promo{max-width:620px;margin:16px auto 0;background:#9E1B1F;color:#fff;border-radius:12px;padding:10px 14px;text-align:center;font-weight:700}
+  .kartu-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;align-items:stretch}
+  .kartu{position:relative;background:#FFFDF9;border:1px solid #E6DCC8;border-radius:18px;padding:24px 20px 20px;display:flex;flex-direction:column}
+  .kartu.populer{border:2px solid #2B3520;box-shadow:0 18px 40px rgba(40,30,15,.12)}
+  .pita{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#2B3520;color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .kartu h3{font:600 28px/1 "Cormorant Garamond",Georgia,serif;margin:0}
+  .untuk{color:#6E5C49;font-size:13.5px;margin:6px 0 12px;min-height:2.6em}
+  .harga{font:700 30px/1 Lato,sans-serif;margin:0}
+  .harga s{display:block;font-size:14px;font-weight:400;color:#9a8b78;margin-bottom:4px}
+  .kartu ul{list-style:none;padding:0;margin:16px 0 18px;flex:1}
+  .kartu li{padding:5px 0 5px 24px;position:relative;font-size:14px;border-bottom:1px dashed #EFE6D6}
+  .kartu li::before{content:"✓";position:absolute;left:2px;color:#4E6B3A;font-weight:700}
+  .t{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;background:#2B3520;color:#fff}
+  .t.garis{background:#fff;color:#2B3520;border:1px solid #2B3520}
+  .t.wa{background:#1F8F4E}
+  .gulir{overflow-x:auto;border-top:1px solid #EFE6D6}
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+  th,td{padding:10px 12px;border-bottom:1px solid #EFE6D6;text-align:center;vertical-align:top}
+  th:first-child,td:first-child{text-align:left;width:38%}
+  thead th{font:600 20px "Cormorant Garamond",Georgia,serif;background:#F7F1E6}
+  td.ya{color:#4E6B3A;font-weight:700} td.tidak{color:#C2B49E}
+  .status{font-size:14px;color:#2F6B3D;font-weight:700;min-height:20px;margin:14px 0 0;text-align:center}
+  .bayar{text-align:center;color:#6E5C49;font-size:13.5px;margin:2px 0 26px}
+  .lipatan{max-width:760px;margin:0 auto}
+  .tambahan{list-style:none;margin:0;padding:0 16px 12px}
+  .tambahan li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px dashed #EFE6D6}
+  .tambahan small{display:block;font-weight:400;color:#6E5C49;font-size:12.5px}
+  .tambahan b{white-space:nowrap;text-align:right}
+  details.tj{background:#FFFDF9;border:1px solid #E6DCC8;border-radius:12px;margin:0 auto 10px;max-width:720px}
+  details.tj summary{cursor:pointer;padding:13px 16px;font-weight:700}
+  details.tj p{margin:0;padding:0 16px 14px;color:#5d4e3d}
+  footer{text-align:center;color:#9a8b78;font-size:13px;padding:34px 18px 50px}
+  @media (max-width:860px){
+    .kartu-wrap{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto;gap:22px}
+    .untuk{min-height:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Paket &amp; harga</h1>
+  <p class="sub">Satu kali bayar, tanpa biaya bulanan.</p>
+  <p class="promo" id="promo" hidden></p>
+  <nav class="nav"><a href="../">Beranda</a><a href="../coba/">Coba dengan nama Anda</a><a href="../katalog/">Semua desain</a></nav>
+</header>
+
+<main class="bungkus">
+  <div class="kartu-wrap" id="kartu"></div>
+  <p class="status" id="status" role="status"></p>
+  <p class="bayar" id="bayar"></p>
+
+  <div class="lipatan">
+    <details class="tj"><summary>Bandingkan semua fitur</summary><div class="gulir"><table id="tabel"></table></div></details>
+    <details class="tj"><summary>Layanan tambahan</summary><ul class="tambahan" id="tambahan"></ul></details>
+    <div id="tj"></div>
+  </div>
+  <section class="kontak" aria-label="Pesan atau tanya">
+  <style>
+    .kontak{max-width:760px;margin:34px auto 0;padding:24px 20px;text-align:center;background:#2B3520;color:#F6F1E4;border-radius:18px}
+    .kontak h2{font:600 clamp(26px,5vw,32px)/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 4px;color:inherit}
+    .kontak p{margin:0 0 16px;color:#DCE3D3}
+    .kontak div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+    .kontak a{display:inline-flex;align-items:center;gap:10px;flex:1 1 230px;max-width:300px;justify-content:center;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700;line-height:1.25;text-align:left;background:#fff;color:#2B3520}
+    .kontak a small{display:block;font-weight:400;font-size:12.5px}
+    .kontak a.wa{background:#167A40;color:#fff}
+    .kontak a:focus-visible{outline:3px solid #E3BE85;outline-offset:3px}
+    .kontak svg{flex:none}
+  </style>
+  <h2>Mau pesan atau tanya dulu?</h2>
+  <p>Hubungi kami lewat WhatsApp atau Instagram.</p>
+  <div><a class="wa" href="https://wa.me/6282363505352?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20undangan%20digital." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-1 1.6-.9 2.5.1 1 .5 2 1.1 2.8 1.1 1.7 2.7 3.1 4.5 3.8.5.2 1.1.4 1.7.5.6.1 1.3.1 1.9 0 .7-.2 1.3-.6 1.7-1.2.2-.4.2-.8.2-1.200-.1-.1-.2-.200-.500-.300Z"/></svg><span>WhatsApp<small>0823-6350-5352</small></span></a><a href="https://www.instagram.com/am_senter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram<small>@am_senter</small></span></a></div>
+</section>
+</main>
+
+<footer id="kaki">Harga dapat berubah sewaktu-waktu. Harga yang berlaku adalah yang tertera saat pemesanan dikonfirmasi.</footer>
+
+<script>
+(() => {
+  const H = {"promo":{"aktif":false,"label":"Promo pembukaan","persen":20,"sampai":"2027-01-31"},"paket":[{"id":"basic","nama":"Basic","harga":99000,"untuk":"Undangan cantik tanpa foto","tanpaFoto":true,"fitur":["6 gaya desain, 22 pilihan warna","Tanpa foto, hiasan sesuai gaya","Nama tamu di setiap undangan","RSVP & ucapan tamu","Amplop digital & alamat kado","Revisi 1×","Aktif 6 bulan","Selesai 2 hari kerja"]},{"id":"premium","nama":"Premium","harga":199000,"untuk":"Paling lengkap untuk kebanyakan pasangan","populer":true,"fitur":["Semua fitur Basic","Sampai 10 foto + 2 foto profil","Admin daftar tamu bersama + kirim WhatsApp","Impor/ekspor daftar tamu Excel","Sesi resepsi berbeda jam per tamu","Musik latar","Gambar pratinjau WhatsApp dengan nama & tanggal","Revisi 3×","Aktif 12 bulan","Selesai 3 hari kerja"]},{"id":"eksklusif","nama":"Eksklusif","harga":349000,"untuk":"Disesuaikan penuh dengan gaya Anda","fitur":["Semua fitur Premium","Warna & huruf disesuaikan","Sampai 20 foto + cerita bergambar","Versi kedua (ngunduh mantu / kota lain) termasuk","Revisi 5×","Aktif 12 bulan","Selesai 5 hari kerja"]}],"tabel":[["Desain","6 gaya, 22 warna","6 gaya, 22 warna","6 gaya, warna/huruf disesuaikan"],["Foto","tanpa foto","10 foto + 2 profil","20 foto + cerita bergambar"],["Nama tamu di undangan",true,true,true],["Animasi pembuka sesuai gaya, hitung mundur, Maps, simpan ke kalender",true,true,true],["RSVP & ucapan",true,true,true],["Amplop digital & alamat kado",true,true,true],["Admin daftar tamu + kirim WhatsApp",false,true,true],["Sesi resepsi (jam berbeda per tamu)",false,true,true],["Versi kedua (ngunduh mantu / kota lain)",false,"+Rp50.000",true],["Musik latar",false,true,true],["Gambar pratinjau WhatsApp","bawaan","nama & tanggal","nama & tanggal"],["Revisi","1×","3×","5×"],["Masa aktif link","6 bulan","12 bulan","12 bulan"],["Waktu pengerjaan","2 hari kerja","3 hari kerja","5 hari kerja"]],"tambahan":[{"id":"versi2","nama":"Versi kedua (ngunduh mantu / acara di kota lain)","harga":50000,"tipe":"tetap","paket":{"basic":"tidak","premium":"ya","eksklusif":"termasuk"}},{"id":"domain","nama":"Domain sendiri (mis. namaanda.my.id)","harga":25000,"tipe":"tetap","ket":"Jasa pemasangan. Harga domain dibayar terpisah sesuai penyedia.","paket":{"basic":"ya","premium":"ya","eksklusif":"ya"}},{"id":"tamu","nama":"Input daftar tamu oleh kami","harga":25000,"tipe":"jumlah","satuan":"per 200 nama","maks":10,"paket":{"basic":"tidak","premium":"ya","eksklusif":"ya"}},{"id":"revisi","nama":"Revisi tambahan","harga":15000,"tipe":"jumlah","satuan":"per perubahan","maks":10,"paket":{"basic":"ya","premium":"ya","eksklusif":"ya"}},{"id":"kilat","nama":"Pengerjaan kilat (24 jam)","harga":50,"tipe":"persen","ket":"+50% dari total paket & tambahan.","paket":{"basic":"ya","premium":"ya","eksklusif":"ya"}}],"pembayaran":"DP 50% setelah data lengkap, pelunasan setelah undangan disetujui.","tanyaJawab":[["Berapa lama undangan bisa diakses?","Sesuai masa aktif paket. Setelah itu biasanya tetap bisa dibuka sebagai kenang-kenangan, tetapi tidak lagi kami jamin."],["Apakah bisa dicoba dulu?","Bisa. Buka halaman Coba, isi nama dan foto Anda, lalu lihat hasilnya langsung."],["Bagaimana cara mengirim ke tamu?","Setiap tamu mendapat link dengan namanya. Di paket Premium ke atas, Anda dan pasangan bisa mengirim langsung lewat WhatsApp dari halaman admin."],["Bisa pakai lagu favorit kami?","Kami hanya memasang musik yang boleh dipakai: lagu bebas royalti atau berkas yang Anda punya izinnya."]]};
+  const TEMA = [{"id":"rustic-hutan","nama":"Rustic Hutan","mode":"gelap"},{"id":"gading-klasik","nama":"Gading Klasik","mode":"terang"},{"id":"burgundy-anggur","nama":"Burgundy Anggur","mode":"gelap"},{"id":"navy-emas","nama":"Navy Emas","mode":"gelap"},{"id":"hitam-emas","nama":"Hitam Emas","mode":"gelap"},{"id":"sage-minimalis","nama":"Sage Minimalis","mode":"terang"},{"id":"blush-romantis","nama":"Blush Romantis","mode":"terang"},{"id":"terracotta-boho","nama":"Terracotta Boho","mode":"terang"},{"id":"jawa-sogan","nama":"Jawa Sogan","mode":"terang"},{"id":"lavender-lembut","nama":"Lavender Lembut","mode":"terang"},{"id":"biru-laut","nama":"Biru Laut","mode":"terang"},{"id":"botani-vintage","nama":"Botani Vintage","mode":"terang"},{"id":"modern-monokrom","nama":"Modern Minimalis · Monokrom","mode":"terang"},{"id":"modern-langit","nama":"Modern Minimalis · Langit","mode":"terang"},{"id":"deco-hitam","nama":"Layar Emas · Hitam Emas","mode":"gelap"},{"id":"deco-zamrud","nama":"Layar Emas · Zamrud","mode":"gelap"},{"id":"islami-toska","nama":"Islami Arabesque · Toska Gading","mode":"terang"},{"id":"islami-malam","nama":"Islami Arabesque · Malam Biru","mode":"gelap"},{"id":"nusantara-sogan","nama":"Nusantara Klasik · Sogan","mode":"terang"},{"id":"nusantara-keraton","nama":"Nusantara Klasik · Keraton","mode":"gelap"},{"id":"editorial-merah","nama":"Editorial Majalah · Merah Cetak","mode":"terang"},{"id":"editorial-kobalt","nama":"Editorial Majalah · Biru Kobalt","mode":"terang"}];
+  const MEREK = {"nama":"","wa":"6282363505352"};
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, attr = {}, ...anak) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attr)) { if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } anak.flat().forEach((a) => a != null && e.append(a)); return e; };
+  const rp = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
+  const PAKET = H.paket || [], TAMBAH = H.tambahan || [];
+
+  // Promo: berlaku bila aktif dan belum lewat tanggal "sampai"
+  const P = H.promo || {};
+  const promoBerlaku = !!(P.aktif && P.persen > 0 && (!P.sampai || new Date() <= new Date(P.sampai + "T23:59:59+07:00")));
+  const hargaPaket = (p) => promoBerlaku ? Math.round(p.harga * (1 - P.persen / 100) / 1000) * 1000 : p.harga;
+  if (promoBerlaku) {
+    const tgl = P.sampai ? new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(new Date(P.sampai + "T12:00:00+07:00")) : "";
+    $("#promo").textContent = (P.label || "Promo") + ": diskon " + P.persen + "% untuk semua paket" + (tgl ? " sampai " + tgl : "") + ".";
+    $("#promo").hidden = false;
+  }
+
+  // Nama & desain dari halaman coba (browser yang sama), bila ada
+  let coba = {};
+  try { coba = JSON.parse(localStorage.getItem("coba-undangan") || "{}") || {}; } catch (e) {}
+  const nama = [(coba.wanita || {}).panggilan, (coba.pria || {}).panggilan].map((x) => String(x || "").trim()).filter(Boolean).join(" & ");
+  const desain = (TEMA.find((t) => t.id === coba.tema) || {}).nama;
+  const wa = String(MEREK.wa || "").replace(/\D/g, "");
+  const status = (t) => { $("#status").textContent = t; };
+  function teksPesan(p) {
+    const b = ["Halo" + (MEREK.nama ? " " + MEREK.nama : "") + ", saya ingin memesan undangan digital.", ""];
+    if (nama) b.push("Nama: " + nama);
+    if (desain) b.push("Desain: " + desain);
+    b.push("Paket: " + p.nama + " (" + rp(hargaPaket(p)) + (promoBerlaku ? ", " + (P.label || "promo") : "") + ")", "", "Data lengkap saya kirim lewat chat.");
+    return b.join("\n");
+  }
+  async function pesan(p) {
+    const t = teksPesan(p);
+    if (wa) { window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(t), "_blank", "noopener"); return; }
+    try { await navigator.clipboard.writeText(t); status("Pesanan paket " + p.nama + " tersalin. Tempel di WhatsApp penjual."); } catch (e) { prompt("Salin pesan ini:", t); }
+  }
+
+  // ---------- Kartu paket ----------
+  PAKET.forEach((p) => {
+    $("#kartu").append(el("article", { class: "kartu" + (p.populer ? " populer" : "") },
+      p.populer ? el("span", { class: "pita" }, "Rekomendasi") : null,
+      el("h3", {}, p.nama), el("p", { class: "untuk" }, p.untuk || ""),
+      el("p", { class: "harga" }, promoBerlaku ? el("s", {}, rp(p.harga)) : null, rp(hargaPaket(p))),
+      el("ul", {}, (p.fitur || []).map((f) => el("li", {}, f))),
+      el("button", { class: "t" + (p.populer ? "" : " garis"), type: "button", onclick: () => pesan(p) }, "Pesan " + p.nama)));
+  });
+
+  // ---------- Tabel ----------
+  const tb = $("#tabel");
+  tb.append(el("thead", {}, el("tr", {}, el("th", {}, ""), PAKET.map((p) => el("th", { scope: "col" }, p.nama)))));
+  tb.append(el("tbody", {}, (H.tabel || []).map((b) => el("tr", {}, el("th", { scope: "row", style: "font-weight:400" }, b[0]),
+    b.slice(1).map((v) => v === true ? el("td", { class: "ya", "aria-label": "Ada" }, "✓") : v === false ? el("td", { class: "tidak", "aria-label": "Tidak ada" }, "—") : el("td", {}, String(v)))))));
+
+  // ---------- Layanan tambahan ----------
+  TAMBAH.forEach((t) => {
+    const a = t.paket || {}, bisa = PAKET.filter((p) => (a[p.id] || "ya") === "ya").map((p) => p.nama), gratis = PAKET.filter((p) => a[p.id] === "termasuk").map((p) => p.nama);
+    const ket = [t.ket, bisa.length < PAKET.length ? "Untuk paket " + bisa.join(" & ") + "." : "", gratis.length ? "Sudah termasuk di " + gratis.join(" & ") + "." : ""].filter(Boolean).join(" ");
+    $("#tambahan").append(el("li", {}, el("span", {}, t.nama, ket ? el("small", {}, ket) : null), el("b", {}, "+" + (t.tipe === "persen" ? t.harga + "%" : rp(t.harga)), t.satuan ? el("small", {}, t.satuan) : null)));
+  });
+
+  $("#bayar").textContent = H.pembayaran || "";
+  (H.tanyaJawab || []).forEach(([t, j]) => $("#tj").append(el("details", { class: "tj" }, el("summary", {}, t), el("p", {}, j))));
+  if (MEREK.nama) $("#kaki").prepend(el("strong", { style: "display:block;color:#2B2219;margin-bottom:4px" }, MEREK.nama));
+})();
+</script>
+</body>
+</html>
