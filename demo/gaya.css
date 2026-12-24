@@ -398,7 +398,7 @@ html[data-tema="terang"] .mempelai .pengantar{text-shadow:none;background:rgba(v
 /* ---------- Acara, amplop, RSVP: latar selang-seling ---------- */
 .acara,.galeri{background:var(--latar-selang)}
 html[data-tema="gelap"] .acara > .label,html[data-tema="gelap"] .galeri > .label{color:var(--emas)}
-.acara .kartu h3,.amplop .bank{font:400 50px/1 var(--font-skrip);color:var(--burgundy)}
+.acara .kartu h3,.amplop .bank,.tiket h3{font:400 50px/1 var(--font-skrip);color:var(--burgundy)}
 .acara .hari,.acara .tempat{color:var(--tinta)} .acara .alamat,.amplop .an{color:var(--redup-hangat)}
 .acara .jam{color:var(--merah)}
 .acara .kartu .tombol.garis,.amplop .kartu .tombol.garis{color:var(--burgundy)}
@@ -681,3 +681,18 @@ html[data-gaya="rustic"][data-tema="terang"] .petunjuk{margin-top:26px}
 html[data-gaya="rustic"][data-tema="terang"] .pita :is(.dan,.hitung span,.hitung b,.hitung div:last-child b){color:#FBF3DF}
 html[data-gaya="rustic"] .hitung div:last-child b{color:#FBF3DF}
 html[data-gaya="rustic"][data-tema="gelap"] :is(.galeri .label p,.galeri .petunjuk,.amplop .label p,.amplop .pengantar){color:var(--teks)}
+
+/* ===== Dress code, siaran langsung, video, QRIS, QR kehadiran, turut mengundang ===== */
+.kartu-info .alamat{margin-bottom:18px} .kartu-info .alamat:last-child{margin-bottom:0}
+.warna-baju{display:flex;justify-content:center;gap:10px;margin:4px 0 0;position:relative}
+.warna-baju i{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.22),0 0 0 4px rgba(255,255,255,.55)}
+.video-undangan{display:grid;place-items:center;width:100%;aspect-ratio:16/9;margin:22px 0 0;padding:0;border:0;border-radius:0;background:#17140f center/cover no-repeat;color:#fff;cursor:pointer;position:relative;overflow:hidden}
+button.video-undangan::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
+button.video-undangan svg{position:relative;box-sizing:content-box;padding:18px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.75)}
+button.video-undangan:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.video-undangan iframe,.video-undangan video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.kartu .qris,.tiket .qr{display:block;position:relative;width:min(230px,100%);margin:14px auto;background:#fff;padding:8px;border-radius:6px;box-sizing:border-box}
+.tiket .qr svg{display:block;width:100%;height:auto}
+.tiket{text-align:center;max-width:440px;margin-top:26px} .tiket p{margin:4px 0;position:relative} .tiket .nama-tiket{font-weight:700;font-size:1.15em}
+.turut{margin:26px 0} .turut ul{list-style:none;margin:8px 0 0;padding:0;line-height:1.75}
+.tiket h3{margin:0;position:relative}

@@ -29,8 +29,12 @@
     </div></section>
     <details class="kotak"><summary>Amplop digital</summary><p>Lewati bila tidak dipakai. Nomor rekening ini akan terlihat oleh semua tamu.</p><div class="kolom lipat">
       <label>Bank atau e-wallet<input name="bank" maxlength="40"></label><label>Nomor<input name="nomor" inputmode="numeric" maxlength="30" autocomplete="off"></label>
-      <label class="penuh">Atas nama<input name="atasNama" maxlength="60"></label><label class="penuh">Alamat kirim kado<textarea name="alamatKado" maxlength="250"></textarea></label></div></details>
-    <details class="kotak"><summary>Cerita dan musik</summary><div class="kolom">
+      <label class="penuh">Atas nama<input name="atasNama" maxlength="60"></label><label class="centang penuh"><input type="checkbox" name="qris"> <span>Pakai QRIS. Gambarnya saya kirim di chat.</span></label><label class="penuh">Alamat kirim kado<textarea name="alamatKado" maxlength="250"></textarea></label></div></details>
+    <details class="kotak"><summary>Pelengkap undangan</summary><p>Semua opsional. Video, siaran langsung, dan musik ada di paket Premium dan Eksklusif.</p><div class="kolom">
+      <label class="penuh">Dress code <small>(misalnya: batik, warna cokelat dan krem)</small><input name="dresscode" maxlength="120"></label>
+      <label class="penuh">Turut mengundang <small>(satu nama atau keluarga per baris)</small><textarea name="turut" maxlength="600"></textarea></label>
+      <label class="penuh">Link video <small>(YouTube)</small><input name="video" type="url" inputmode="url" maxlength="300"></label>
+      <label class="penuh">Link siaran langsung <small>(boleh menyusul)</small><input name="siaran" type="url" inputmode="url" maxlength="300"></label>
       <label class="penuh">Cerita singkat <small>(tahun, judul, satu atau dua kalimat per momen)</small><textarea name="cerita" maxlength="1200"></textarea></label>
       <label class="penuh">Lagu <small>(bebas royalti, atau berkas yang Anda punya izinnya)</small><input name="musik" maxlength="160"></label></div></details>
     <section class="kotak"><h2>Foto</h2><p>Kirim foto lewat Google Drive, atau di chat WhatsApp sebagai <b>Dokumen</b> supaya tidak buram.</p>
@@ -71,7 +75,7 @@
   const biasa = () => [...form.elements].filter((e) => e.name && !e.name.startsWith("acara"));
   const awal = { "wanita.panggilan": psn.wanita || (coba.wanita || {}).panggilan, "pria.panggilan": psn.pria || (coba.pria || {}).panggilan };
   biasa().forEach((e) => { const v = (D.isi || {})[e.name] ?? awal[e.name]; if (v == null) return; if (e.type === "checkbox") e.checked = v === true && e.name !== "benar"; else e.value = v; });
-  document.querySelectorAll("details").forEach((d) => { d.open = [...d.querySelectorAll("input,textarea")].some((i) => i.value); });
+  document.querySelectorAll("details").forEach((d) => { d.open = [...d.querySelectorAll("input,textarea")].some((i) => i.type === "checkbox" ? i.checked : i.value); });
   let tunda; const simpan = () => { clearTimeout(tunda); tunda = setTimeout(() => tulis(true), 400); };
   const tulis = (kabar) => { try { localStorage.setItem(KUNCI, JSON.stringify({ isi: Object.fromEntries(biasa().map((e) => [e.name, e.type === "checkbox" ? e.checked : e.value])), acara: bacaAcara() })); if (kabar) $("#status").textContent = "Tersimpan di browser ini."; } catch (e) { $("#status").textContent = "Browser ini tidak mengizinkan penyimpanan. Jangan tutup halaman sebelum mengirim."; } };
   form.addEventListener("input", (e) => { if (e.target.value) e.target.removeAttribute("aria-invalid"); simpan(); });
@@ -82,7 +86,8 @@
     ["wanita", "pria"].forEach((k) => { b.push("", "*Mempelai " + k + "*"); isi("Panggilan", f(k + ".panggilan")); isi("Lengkap", f(k + ".lengkap")); isi(k === "wanita" ? "Putri ke-" : "Putra ke-", f(k + ".anakKe")); isi("Ayah", f(k + ".ayah")); isi("Ibu", f(k + ".ibu")); isi("Instagram", f(k + ".ig")); });
     bacaAcara().forEach((a, n) => { b.push("", "*Acara " + (n + 1) + ": " + a.nama + "*"); isi("Tanggal", tgl(a.tanggal)); isi("Jam", a.mulai && a.mulai + (a.selesai ? "-" + a.selesai : "") + " " + a.zona); isi("Tempat", a.tempat); isi("Alamat", a.alamat); isi("Maps", a.maps); isi("Keterangan", a.ket); });
     b.push("", "*Pilihan isi*"); isi("Disebut dulu", f("urutan")); isi("Salam/ayat", f("agama")); isi("Batas RSVP", tgl(f("batasRSVP"))); isi("Maks. tamu", f("maksTamu")); isi("Hashtag", f("hashtag"));
-    if (f("nomor") || f("alamatKado")) { b.push("", "*Amplop digital*"); isi("Bank", f("bank")); isi("Nomor", f("nomor")); isi("Atas nama", f("atasNama")); isi("Alamat kado", f("alamatKado")); }
+    if (f("nomor") || f("alamatKado") || form.elements.qris.checked) { b.push("", "*Amplop digital*"); isi("Bank", f("bank")); isi("Nomor", f("nomor")); isi("Atas nama", f("atasNama")); isi("QRIS", form.elements.qris.checked && "ya, gambar menyusul di chat"); isi("Alamat kado", f("alamatKado")); }
+    if (["dresscode", "turut", "video", "siaran"].some(f)) { b.push("", "*Pelengkap*"); isi("Dress code", f("dresscode")); isi("Turut mengundang", f("turut").replace(/\n+/g, "; ")); isi("Video", f("video")); isi("Siaran langsung", f("siaran")); }
     if (f("cerita") || f("musik")) { b.push(""); isi("*Cerita*", f("cerita")); isi("*Lagu*", f("musik")); }
     b.push(""); isi("Foto", f("drive") || "dikirim di chat ini"); b.push("Portofolio: " + (form.elements.portofolio.checked ? "boleh, disamarkan" : "tidak")); return b.join("\n");
   }

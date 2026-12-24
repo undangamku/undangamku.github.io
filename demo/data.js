@@ -95,9 +95,33 @@ window.UNDANGAN = {
       "logo": "",
       "nomor": "1234567890",
       "atasNama": "Nadia Kirana Putri"
+    },
+    {
+      "bank": "QRIS",
+      "qris": "contoh-qris.svg",
+      "atasNama": "Contoh, bukan untuk pembayaran"
     }
   ],
   "alamatKado": "Jl. Contoh No. 1, Yogyakarta",
+  "dresscode": {
+    "teks": "Batik atau kebaya bernuansa hangat",
+    "warna": [
+      "#7A3E2B",
+      "#C08A3E",
+      "#E8D9BC"
+    ]
+  },
+  "streaming": {
+    "link": "https://www.youtube.com/",
+    "ket": ""
+  },
+  "video": "contoh-video.mp4",
+  "videoSampul": "contoh-galeri-2.jpg",
+  "turutMengundang": [
+    "Keluarga besar Bapak Hendra Wijaya",
+    "Keluarga besar Bapak Surya Pratama"
+  ],
+  "checkin": true,
   "musikPembuka": "",
   "musik": "",
   "kreditLagu": "",

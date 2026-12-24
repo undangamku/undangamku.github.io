@@ -76,6 +76,8 @@
   D.rekening = [{ bank: "Nama Bank", logo: "", nomor: "1234567890", atasNama: N1.panggilan }];
   D.alamatKado = "Alamat pengiriman kado";
   D.hashtag = "";
+  D.turutMengundang = ["Keluarga besar Bapak Fulan", "Keluarga besar Bapak Fulanah"];
+  if (unggahan.length) D.video = "";
   D.judul = "The Wedding of " + N1.panggilan + " & " + N2.panggilan;
   D.RSVP_ENDPOINT = "";
 

@@ -174,7 +174,20 @@
         <a class="tombol kecil-t" href="${esc(aman(a.maps))}" target="_blank" rel="noopener">Buka Google Maps</a>
         <a class="tombol garis kecil-t" href="${esc(gcal(a))}" target="_blank" rel="noopener">Simpan ke Kalender</a>
       </div>
-    </article>`).join("");
+    </article>`).join("") +
+    // Dress code dan siaran langsung (opsional)
+    (D.dresscode && (D.dresscode.teks || (D.dresscode.warna || []).length) ? `
+    <article class="kartu kartu-info" data-anim>
+      <h3>Dress Code</h3>
+      ${D.dresscode.teks ? `<p class="alamat">${esc(D.dresscode.teks)}</p>` : ""}
+      ${(D.dresscode.warna || []).length ? `<p class="warna-baju" aria-hidden="true">${D.dresscode.warna.filter((w) => /^#[0-9a-f]{3,8}$/i.test(w)).map((w) => `<i style="background:${w}"></i>`).join("")}</p>` : ""}
+    </article>` : "") +
+    (D.streaming && /^https:\/\//.test(D.streaming.link || "") ? `
+    <article class="kartu kartu-info" data-anim>
+      <h3>Siaran Langsung</h3>
+      <p class="alamat">${esc(D.streaming.ket || "Bagi yang belum bisa hadir, acara dapat disaksikan secara langsung.")}</p>
+      <div class="aksi"><a class="tombol kecil-t" href="${esc(D.streaming.link)}" target="_blank" rel="noopener">Tonton siaran</a></div>
+    </article>` : "");
 
   // Cerita bergambar
   const gaya = (c) => [c.rasio ? `--rasio:${c.rasio}` : "", c.posisi ? `object-position:${c.posisi}` : ""];
@@ -190,7 +203,30 @@
   $("#galeri").innerHTML = (D.galeri || []).map((g, i) => `
     <div class="swiper-slide"><a class="glightbox" href="${esc(srcImg(g))}" data-gallery="galeri" aria-label="Foto ${i + 1}">
       <img src="${esc(srcImg(g))}" alt="Foto ${i + 1} ${esc((D.wanita?.panggilan || "") + " dan " + (D.pria?.panggilan || ""))}" loading="lazy"></a></div>`).join("");
-  if (!D.galeri || !D.galeri.length) { const gl = document.querySelector(".galeri"); if (gl) gl.hidden = true; }
+  if (!D.galeri || !D.galeri.length) {
+    const gl = document.querySelector(".galeri");
+    if (gl && !D.video) gl.hidden = true;
+    else if (gl) { gl.querySelector(".swiper").hidden = true; gl.querySelector(".petunjuk").hidden = true; gl.querySelector("h2").textContent = "Video"; }
+  }
+  // Video: link YouTube atau berkas mp4 di folder foto. Pemutar baru dimuat setelah diketuk, supaya undangan tetap ringan.
+  if (D.video) {
+    const yt = (String(D.video).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1];
+    const berkas = !yt && /\.(mp4|webm)$/i.test(D.video) ? srcImg(D.video) : "";
+    const sampul = D.videoSampul ? srcImg(D.videoSampul) : yt ? "https://i.ytimg.com/vi/" + yt + "/hqdefault.jpg" : "";
+    if (yt || berkas) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "video-undangan"; b.setAttribute("aria-label", "Putar video");
+      if (sampul) b.style.backgroundImage = 'url("' + sampul.replace(/"/g, "%22") + '")';
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+      b.addEventListener("click", () => {
+        if (aktif && !aktif.paused) aktif.pause();
+        const w = document.createElement("div"); w.className = "video-undangan";
+        w.innerHTML = yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1" title="Video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`
+          : `<video src="${esc(berkas)}" controls autoplay playsinline></video>`;
+        b.replaceWith(w);
+      });
+      document.querySelector(".galeri .petunjuk").after(b);
+    }
+  }
   // Tumpukan kartu hanya untuk Rustic; gaya lain memakai susunan sendiri (mesin/gaya/bentuk/)
   const gayaGaleri = document.documentElement.dataset.gaya || "rustic", petunjuk = document.querySelector(".petunjuk");
   if (petunjuk && (["modern", "islami", "editorial"].includes(gayaGaleri) || (D.galeri || []).length < 2)) petunjuk.textContent = "Ketuk foto untuk memperbesar.";
@@ -203,7 +239,13 @@
 
   // Amplop
   if (!D.rekening || !D.rekening.length) { if (!D.alamatKado) $("#bagianAmplop").hidden = true; }
-  $("#daftarRekening").innerHTML = (D.rekening || []).map((r, i) => `
+  $("#daftarRekening").innerHTML = (D.rekening || []).map((r, i) => r.qris ? `
+    <div class="kartu kartu-qris">
+      <p class="bank">${esc(r.bank || "QRIS")}</p>
+      <img class="qris" src="${esc(srcImg(r.qris))}" alt="Kode QRIS${r.atasNama ? " a.n. " + esc(r.atasNama) : ""}" loading="lazy">
+      ${r.atasNama ? `<p class="an">a.n. ${esc(r.atasNama)}</p>` : ""}
+      <a class="tombol kecil-t" href="${esc(srcImg(r.qris))}" download>Simpan QRIS</a>
+    </div>` : `
     <div class="kartu">
       ${r.logo && window.IKON ? `<div class="logo-wrap">${IKON.bank(r.logo)}</div>` : `<p class="bank">${esc(r.bank)}</p>`}
       <p class="nomor" id="rek${i}">${esc(r.nomor)}</p>
@@ -354,6 +396,19 @@
     }
   }
   if (D.hashtag) $("#hashtag").textContent = D.hashtag;
+  if (Array.isArray(D.turutMengundang) && D.turutMengundang.length) {
+    $("#turutMengundang").hidden = false;
+    $("#turutMengundang ul").innerHTML = D.turutMengundang.map((n) => `<li>${esc(n)}</li>`).join("");
+  }
+
+  // QR kehadiran: dipindai penerima tamu memakai kamera HP biasa -> membuka halaman admin tepat di nama tamu ini
+  if (D.checkin && window.QR && (tamu || window.DEMO_KIT)) try {
+    const u = new URL(window.DEMO_KIT ? "../" : "admin/", location.origin + location.pathname);
+    if (!window.DEMO_KIT) { u.search = "?cek=" + encodeURIComponent(tamu) + (document.documentElement.getAttribute("data-acara") === "ngunduh" ? "&a=ngunduh" : ""); }
+    $("#qrTamu").innerHTML = QR.svg(u.href, "QR kehadiran " + (tamu || "tamu"));
+    $("#namaTiket").textContent = tamu || "Tamu Undangan";
+    $("#tiketTamu").hidden = false;
+  } catch (e) {}
 
   // Daftar ucapan: nama, kehadiran, waktu, dan pesan tiap tamu
   const KUNCI_LOKAL = "ucapan-" + String((D.wanita?.panggilan || "") + "-" + (D.pria?.panggilan || "")).toLowerCase().replace(/[^a-z0-9]+/g, "-");

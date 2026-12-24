@@ -234,6 +234,12 @@
         <button class="tombol" type="submit" id="kirimRsvp">Kirim Konfirmasi</button>
         <p class="pesan" id="pesanRsvp" role="status"></p>
       </form>
+      <div class="kartu tiket" id="tiketTamu" hidden>
+        <h3>QR Kehadiran</h3>
+        <div class="qr" id="qrTamu"></div>
+        <p class="nama-tiket" id="namaTiket"></p>
+        <p>Tunjukkan QR ini di meja penerima tamu.</p>
+      </div>
       <div class="ucapan" id="bagianUcapan" hidden>
         <span class="ikon ikon-kecil" data-ikon="pesan"></span>
         <h3>Ucapan &amp; Doa <span id="jumlahUcapan"></span></h3>
@@ -249,6 +255,7 @@
       <div id="hujanPenutup" class="hujan" aria-hidden="true"></div>
       <div class="penutup-isi">
         <p data-anim>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <div class="turut" id="turutMengundang" data-anim hidden><p class="kecil">Turut mengundang</p><ul></ul></div>
         <p class="kecil" data-anim>Wassalamu&#39;alaikum Warahmatullahi Wabarakatuh</p>
         <svg class="monogram kecil-m" viewBox="0 0 220 170" aria-hidden="true">
       <text x="34" y="128" class="mono-a1">N</text>
@@ -270,6 +277,7 @@
 <script src="data.js?v=demo1"></script>
 <script src="coba.js?v=demo1"></script>
 <script src="ikon.js?v=demo1"></script>
+<script src="qr.js?v=demo1"></script>
 <script src="vendor/js/gsap.min.js"></script>
 <script src="vendor/js/ScrollTrigger.min.js"></script>
 <script src="vendor/js/SplitText.min.js"></script>
