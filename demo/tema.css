@@ -1721,7 +1721,7 @@ html[data-gaya][data-karya][data-karya="modern-monokrom"]{--seni-sambut:url(asse
   --seni-pita:url(assets/karya/modern-monokrom/gelap.webp) 40% 34%/cover;--seni-pita2:url(assets/karya/modern-monokrom/sampul.webp) 30% 74%/cover;--seni-tutup:url(assets/karya/modern-monokrom/gelap.webp) 48% 40%/cover;--seni-panel:url(assets/karya/modern-monokrom/gelap.webp) 46% 40%/cover}
 html[data-gaya][data-karya][data-karya="modern-monokrom"] .seni i{left:0;right:0;top:calc(7vh + max(35vw,114px) + 96px);bottom:262px;background-image:url(assets/karya/modern-monokrom/sampul.webp);background-size:auto 122%;background-position:22% 46%}
 html[data-gaya][data-karya][data-karya="modern-monokrom"][data-pembuka="gaya"] #amplopPembuka{background:linear-gradient(180deg,transparent 58%,rgba(20,20,20,.9) 80%),url(assets/karya/modern-monokrom/gelap.webp) 44% 74%/auto 68% no-repeat,#141414}
-html[data-gaya][data-karya][data-karya="modern-monokrom"].tanpa-foto #cover{background:var(--latar-polos)}
+html[data-gaya][data-karya][data-karya="modern-monokrom"]:not(.sampul-foto) #cover{background:var(--latar-polos)}
 @media (min-width:900px){html[data-gaya][data-karya][data-karya="modern-monokrom"] .seni i{-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent);left:42%;top:0;bottom:0;background-size:auto 104%;background-position:0 50%;transform:scaleX(-1)}
   html[data-gaya][data-karya][data-karya="modern-monokrom"][data-pembuka="gaya"] #amplopPembuka{background:linear-gradient(90deg,#141414 34%,transparent 62%),url(assets/karya/modern-monokrom/gelap.webp) 100% 50%/auto 110% no-repeat,#141414}}
 @media (max-height:700px){html[data-gaya][data-karya][data-karya="modern-monokrom"] .seni i{top:calc(7vh + 194px);background-size:cover} html[data-gaya][data-karya][data-karya="modern-monokrom"] #cover .nama-cover{font-size:52px}}
@@ -1798,7 +1798,7 @@ html[data-gaya][data-karya][data-karya="modern-langit"]{--seni-sambut:url(assets
   --seni-pita:url(assets/karya/modern-langit/sampul.webp) 30% 30%/cover;--seni-pita2:url(assets/karya/modern-langit/sampul.webp) 80% 72%/cover;--seni-tutup:url(assets/karya/modern-langit/sampul.webp) 60% 50%/cover;--seni-panel:url(assets/karya/modern-langit/sampul.webp) 50% 40%/cover}
 html[data-gaya][data-karya][data-karya="modern-langit"] .seni i{inset:0;background-image:url(assets/karya/modern-langit/sampul.webp);background-size:cover;background-position:50% 45%}
 html[data-gaya][data-karya][data-karya="modern-langit"] .seni b{inset:0;background:linear-gradient(180deg,rgba(16,42,86,.8),rgba(16,42,86,.3) 44%,rgba(16,42,86,.36) 60%,rgba(13,34,72,.92))}
-html[data-gaya][data-karya][data-karya="modern-langit"].tanpa-foto #cover{background:#1D3F73}
+html[data-gaya][data-karya][data-karya="modern-langit"]:not(.sampul-foto) #cover{background:#1D3F73}
 html[data-gaya][data-karya][data-karya="modern-langit"] #cover :is(.kecil,.nama-cover,.nama-cover .dan,.lokasi-cover,.nama-tamu,.tamu p:first-child,.ajak-musik){color:#fff}
 html[data-gaya][data-karya][data-karya="modern-langit"] .tamu{border-color:rgba(255,255,255,.55)}
 html[data-gaya][data-karya][data-karya="modern-langit"] #bukaUndangan{background:#fff;color:var(--hutan)}

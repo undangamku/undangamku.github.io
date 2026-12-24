@@ -104,5 +104,6 @@
     [".foto-cover", ".foto-sambutan", ".panel", ".foto-penutup"].forEach(function (s) { var e = document.querySelector(s); if (e) e.style.backgroundImage = 'url("' + fotoBesar + '")'; });
   } else {
     h.classList.add("tanpa-foto"); h.classList.remove("sampul-foto");
+    [".foto-cover", ".foto-sambutan", ".panel", ".foto-penutup"].forEach(function (s) { var e = document.querySelector(s); if (e) e.style.backgroundImage = ""; });
   }
 })();
