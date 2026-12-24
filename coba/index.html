@@ -124,7 +124,7 @@
   </style>
   <h2>Mau pesan atau tanya dulu?</h2>
   <p>Hubungi kami lewat WhatsApp atau Instagram.</p>
-  <div><a class="wa" href="https://wa.me/6282363505352?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20undangan%20digital." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-1 1.6-.9 2.5.1 1 .5 2 1.1 2.8 1.1 1.7 2.7 3.1 4.5 3.8.5.2 1.1.4 1.7.5.6.1 1.3.1 1.9 0 .7-.2 1.3-.6 1.7-1.2.2-.4.2-.8.2-1.200-.1-.1-.2-.200-.500-.300Z"/></svg><span>WhatsApp<small>0823-6350-5352</small></span></a><a href="https://www.instagram.com/am_senter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram<small>@am_senter</small></span></a></div>
+  <div><a class="wa" href="https://wa.me/6282363505352?text=Halo%20Amrizal%2C%20saya%20ingin%20bertanya%20tentang%20undangan%20digital." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-1 1.6-.9 2.5.1 1 .5 2 1.1 2.8 1.1 1.7 2.7 3.1 4.5 3.8.5.2 1.1.4 1.7.5.6.1 1.3.1 1.9 0 .7-.2 1.3-.6 1.7-1.2.2-.4.2-.8.2-1.200-.1-.1-.2-.200-.500-.300Z"/></svg><span>WhatsApp<small>0823-6350-5352</small></span></a><a href="https://www.instagram.com/am_senter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram<small>@am_senter</small></span></a></div>
 </section>
   </main>
 
@@ -134,7 +134,7 @@
     <div class="pesan">
       <div class="paket" id="pilihPaket" role="group" aria-label="Pilih paket"></div>
       <p class="status" id="ketPaket" hidden></p>
-      <button class="t wa" id="kirim" type="button">Pesan lewat WhatsApp</button>
+      <button class="t wa" id="kirim" type="button">Lanjut pesan</button>
       <div class="kecil"><a href="../harga/">Rincian paket</a><a href="../katalog/">Semua desain</a></div>
     </div>
   </aside>
@@ -260,23 +260,10 @@
     k.hidden = !(p && p.tanpaFoto && adaFoto());
     if (!k.hidden) k.textContent = "Paket " + p.nama + " tanpa foto. Pilih paket lain untuk memakai foto Anda.";
   }
-  function teksPesan() {
-    const t = TEMA.find((x) => x.id === S.tema), p = PAKET.find((x) => x.id === S.paket);
-    const nama = [S.wanita.panggilan, S.pria.panggilan].filter(Boolean).join(" & ");
-    const b = ["Halo" + (MEREK.nama ? " " + MEREK.nama : "") + ", saya ingin memesan undangan digital.", ""];
-    if (nama) b.push("Nama: " + nama);
-    if (t) b.push("Desain: " + t.nama);
-    if (p) b.push("Paket: " + p.nama + " (" + rp(harga(p)) + (promo ? ", " + (P.label || "promo") : "") + ")");
-    b.push("", "Data lengkap saya kirim lewat chat.");
-    return b.join("\n");
-  }
-  const wa = String(MEREK.wa || "").replace(/\D/g, "");
-  if (!wa) $("#kirim").textContent = "Salin pesan pesanan";
-  $("#kirim").onclick = async () => {
-    const t = teksPesan();
-    if (wa) { window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(t), "_blank", "noopener"); return; }
-    try { await navigator.clipboard.writeText(t); $("#kirim").textContent = "Tersalin. Tempel di WhatsApp penjual"; }
-    catch (e) { prompt("Salin pesan ini:", t); }
+  // Pesanan dilengkapi di halaman pesan; nama dibaca dari penyimpanan browser, tidak lewat alamat
+  $("#kirim").onclick = () => {
+    clearTimeout(tunda); try { localStorage.setItem(KUNCI, JSON.stringify(S)); } catch (e) {}
+    location.href = "../pesan/?" + new URLSearchParams({ tema: S.tema, paket: S.paket });
   };
 
   // Di HP pratinjau menutupi layar; tombol Kembali menutupnya
@@ -287,5 +274,9 @@
   gambarTema(); gambarFoto(); gambarPaket(); simpan(true);
 })();
 </script>
+<footer style="background:#2B3520;color:#DCE3D3;text-align:center;padding:26px 18px 34px;font:14.5px/1.6 Lato,system-ui,sans-serif">
+  <nav aria-label="Kaki halaman"><a href="../" style="display:inline-block;padding:8px 10px;color:inherit">Beranda</a><a href="../katalog/" style="display:inline-block;padding:8px 10px;color:inherit">Desain</a><a href="../harga/" style="display:inline-block;padding:8px 10px;color:inherit">Harga</a><a href="../coba/" style="display:inline-block;padding:8px 10px;color:inherit">Coba</a><a href="../pesan/" style="display:inline-block;padding:8px 10px;color:inherit">Pesan</a><a href="../data/" style="display:inline-block;padding:8px 10px;color:inherit">Isi data</a><a href="../syarat/" style="display:inline-block;padding:8px 10px;color:inherit">Syarat &amp; ketentuan</a></nav>
+  <p style="margin:8px 0 0">Data di undangan contoh adalah fiktif; foto pasangannya buatan AI.</p>
+</footer>
 </body>
 </html>

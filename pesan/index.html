@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesan undangan · amsenter product</title>
+<meta name="description" content="Periksa pilihan Anda, lalu kirim lewat WhatsApp. Belum ada pembayaran di halaman ini.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%232B3520%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2270%22%20font-size%3D%2262%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E3BE85%22%20font-family%3D%22Georgia%2Cserif%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../jual.css">
+</head>
+<body>
+<header class="kepala">
+  <nav class="lebar nav" aria-label="Utama"><a href="../">amsenter product</a><span><a href="../katalog/">Desain</a><a href="../harga/">Harga</a><a href="../coba/">Coba</a></span></nav>
+  <div class="lebar judul"><h1>Pesan undangan</h1><p>Periksa pilihan Anda, lalu kirim lewat WhatsApp. Belum ada pembayaran di halaman ini.</p></div>
+</header>
+<main class="lebar dua">
+  <form id="form" novalidate>
+    <section class="kotak"><h2>Paket</h2><div class="pilih" id="paket" role="group" aria-label="Pilih paket"></div><p class="bantu" id="isiPaket" style="margin:12px 0 0"></p></section>
+    <section class="kotak"><h2>Data pemesan</h2>
+      <div class="kolom">
+        <label class="penuh">Nama pemesan<input id="pemesan" maxlength="60" autocomplete="name" required></label>
+        <label>Mempelai wanita<input id="wanita" maxlength="30" autocomplete="off" required></label>
+        <label>Mempelai pria<input id="pria" maxlength="30" autocomplete="off" required></label>
+        <label class="penuh">Tanggal acara <small>(kosongkan bila belum pasti)</small><input id="tanggal" type="date"></label>
+        <label class="penuh">Catatan <small>(opsional)</small><textarea id="catatan" maxlength="400"></textarea></label>
+      </div>
+    </section>
+    <section class="kotak"><h2>Tambahan</h2><p>Boleh dilewati.</p><ul class="tambah" id="tambah"></ul></section>
+  </form>
+  <aside class="ringkas">
+    <section class="kotak" id="ringkasan">
+      <div class="des"><img id="gbr" alt=""><div><span class="bantu">Desain</span><b id="desain"></b><a href="../coba/" class="bantu">Ganti desain</a></div></div>
+      <dl id="rinci"></dl>
+      <button class="t wa" id="kirim" type="button">Kirim pesanan lewat WhatsApp</button>
+      <p class="galat" id="galat" role="alert" hidden></p>
+      <p class="kecil">Dengan memesan, Anda menyetujui <a href="../syarat/">syarat &amp; ketentuan</a>.</p>
+    </section>
+    <section class="kotak" id="selesai" hidden tabindex="-1">
+      <h2>Tinggal tekan kirim di WhatsApp</h2>
+      <p>Kode pesanan Anda <b id="kode"></b>. Pesanan baru kami terima setelah pesannya terkirim.</p>
+      <ol class="lanjut">
+        <li>Kami membalas dengan nomor pembayaran DP 50%.</li>
+        <li>Setelah DP, isi <a href="../data/">formulir data undangan</a> dan kirim fotonya.</li>
+        <li>Kami kirim draf untuk Anda periksa.</li>
+        <li>Setelah disetujui dan lunas, undangan siap dibagikan.</li>
+      </ol>
+      <button class="t wa" id="ulang" type="button">Buka WhatsApp lagi</button>
+      <button class="t garis" id="salin" type="button">Salin isi pesanan</button>
+      <button class="t garis" id="ubah" type="button">Ubah pesanan</button>
+    </section>
+  </aside>
+</main>
+<footer style="background:#2B3520;color:#DCE3D3;text-align:center;padding:26px 18px 34px;font:14.5px/1.6 Lato,system-ui,sans-serif">
+  <nav aria-label="Kaki halaman"><a href="../" style="display:inline-block;padding:8px 10px;color:inherit">Beranda</a><a href="../katalog/" style="display:inline-block;padding:8px 10px;color:inherit">Desain</a><a href="../harga/" style="display:inline-block;padding:8px 10px;color:inherit">Harga</a><a href="../coba/" style="display:inline-block;padding:8px 10px;color:inherit">Coba</a><a href="../pesan/" style="display:inline-block;padding:8px 10px;color:inherit">Pesan</a><a href="../data/" style="display:inline-block;padding:8px 10px;color:inherit">Isi data</a><a href="../syarat/" style="display:inline-block;padding:8px 10px;color:inherit">Syarat &amp; ketentuan</a></nav>
+  <p style="margin:8px 0 0">Data di undangan contoh adalah fiktif; foto pasangannya buatan AI.</p>
+</footer>
+<script>
+(() => {
+  const H = {"paket":[{"id":"basic","nama":"Basic","harga":99000,"untuk":"Undangan cantik tanpa foto","tanpaFoto":true},{"id":"premium","nama":"Premium","harga":199000,"untuk":"Paling lengkap untuk kebanyakan pasangan","populer":true},{"id":"eksklusif","nama":"Eksklusif","harga":349000,"untuk":"Disesuaikan penuh dengan gaya Anda"}],"tambahan":[{"id":"versi2","nama":"Versi kedua (ngunduh mantu / acara di kota lain)","harga":50000,"tipe":"tetap","paket":{"basic":"tidak","premium":"ya","eksklusif":"termasuk"}},{"id":"domain","nama":"Domain sendiri (mis. namaanda.my.id)","harga":25000,"tipe":"tetap","ket":"Jasa pemasangan. Harga domain dibayar terpisah sesuai penyedia.","paket":{"basic":"ya","premium":"ya","eksklusif":"ya"}},{"id":"tamu","nama":"Input daftar tamu oleh kami","harga":25000,"tipe":"jumlah","satuan":"per 200 nama","maks":10,"paket":{"basic":"tidak","premium":"ya","eksklusif":"ya"}},{"id":"revisi","nama":"Revisi tambahan","harga":15000,"tipe":"jumlah","satuan":"per perubahan","maks":10,"paket":{"basic":"ya","premium":"ya","eksklusif":"ya"}},{"id":"kilat","nama":"Pengerjaan kilat (24 jam)","harga":50,"tipe":"persen","ket":"+50% dari total paket & tambahan.","paket":{"basic":"ya","premium":"ya","eksklusif":"ya"}}],"promo":{"aktif":false,"label":"Promo pembukaan","persen":20,"sampai":"2027-01-31"}}, TEMA = [{"id":"rustic-hutan","nama":"Rustic Hutan"},{"id":"gading-klasik","nama":"Gading Klasik"},{"id":"burgundy-anggur","nama":"Burgundy Anggur"},{"id":"navy-emas","nama":"Navy Emas"},{"id":"hitam-emas","nama":"Hitam Emas"},{"id":"sage-minimalis","nama":"Sage Minimalis"},{"id":"blush-romantis","nama":"Blush Romantis"},{"id":"terracotta-boho","nama":"Terracotta Boho"},{"id":"jawa-sogan","nama":"Jawa Sogan"},{"id":"lavender-lembut","nama":"Lavender Lembut"},{"id":"biru-laut","nama":"Biru Laut"},{"id":"botani-vintage","nama":"Botani Vintage"},{"id":"modern-monokrom","nama":"Modern Minimalis · Monokrom"},{"id":"modern-langit","nama":"Modern Minimalis · Langit"},{"id":"deco-hitam","nama":"Layar Emas · Hitam Emas"},{"id":"deco-zamrud","nama":"Layar Emas · Zamrud"},{"id":"islami-toska","nama":"Islami Arabesque · Toska Gading"},{"id":"islami-malam","nama":"Islami Arabesque · Malam Biru"},{"id":"nusantara-sogan","nama":"Nusantara Klasik · Sogan"},{"id":"nusantara-keraton","nama":"Nusantara Klasik · Keraton"},{"id":"editorial-merah","nama":"Editorial Majalah · Merah Cetak"},{"id":"editorial-kobalt","nama":"Editorial Majalah · Biru Kobalt"}], M = {"kontak":"Amrizal","wa":"6282363505352"};
+  const $ = (s) => document.querySelector(s), rp = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
+  const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) n.startsWith("on") ? e.addEventListener(n.slice(2), v) : n === "class" ? e.className = v : e.setAttribute(n, v); k.flat().forEach((x) => x != null && e.append(x)); return e; };
+  const P = H.promo || {}, promo = !!(P.aktif && P.persen > 0 && (!P.sampai || new Date() <= new Date(P.sampai + "T23:59:59+07:00")));
+  const harga = (p) => promo ? Math.round(p.harga * (1 - P.persen / 100) / 1000) * 1000 : p.harga;
+  const baca = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } };
+  const coba = baca("coba-undangan"), lama = baca("pesanan-undangan"), q = new URLSearchParams(location.search);
+  const cari = (l, ...id) => id.map((i) => l.find((x) => x.id === i)).find(Boolean);
+  const S = { tema: (cari(TEMA, q.get("tema"), coba.tema) || TEMA[0]).id, paket: (cari(H.paket, q.get("paket"), coba.paket) || H.paket.find((p) => p.populer) || H.paket[0]).id, tambah: lama.tambah || {} };
+  $("#pemesan").value = lama.pemesan || ""; $("#wanita").value = (coba.wanita || {}).panggilan || lama.wanita || ""; $("#pria").value = (coba.pria || {}).panggilan || lama.pria || "";
+  $("#tanggal").value = lama.tanggal || ""; $("#catatan").value = lama.catatan || "";
+  $("#tanggal").min = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const status = (t) => (t.paket || {})[S.paket] || "ya";
+  const paket = () => cari(H.paket, S.paket);
+
+  // Rincian biaya: tambahan persen dihitung dari paket + tambahan lain
+  function hitung() {
+    const b = [["Paket " + paket().nama, harga(paket())]]; let sub = b[0][1], persen = [];
+    H.tambahan.forEach((t) => { const n = S.tambah[t.id]; if (status(t) !== "ya" || !n) return; if (t.tipe === "persen") return persen.push(t); const v = t.harga * (t.tipe === "jumlah" ? n : 1); b.push([t.nama + (t.tipe === "jumlah" ? " (" + n + "×)" : ""), v]); sub += v; });
+    let total = sub; persen.forEach((t) => { const v = sub * t.harga / 100; b.push([t.nama, v]); total += v; });
+    return { b, total };
+  }
+  function gambar() {
+    const p = paket(), t = cari(TEMA, S.tema), h = hitung();
+    $("#paket").replaceChildren(...H.paket.map((x) => el("button", { type: "button", "aria-pressed": String(x.id === S.paket), onclick: () => { S.paket = x.id; gambar(); } }, x.nama, el("small", {}, rp(harga(x))))));
+    $("#isiPaket").replaceChildren(p.untuk + ". ", el("a", { href: "../harga/" }, "Lihat isi paket"));
+    $("#gbr").src = "../katalog/foto/" + t.id + ".jpg"; $("#desain").textContent = t.nama;
+    $("#tambah").replaceChildren(...H.tambahan.filter((x) => status(x) !== "tidak").map((x) => {
+      const gratis = status(x) === "termasuk", c = el("input", { type: "checkbox", "data-id": x.id }); c.checked = gratis || !!S.tambah[x.id]; c.disabled = gratis;
+      c.addEventListener("change", () => { S.tambah[x.id] = c.checked ? 1 : 0; gambar(); const f = $('[data-id="' + x.id + '"]'); f && f.focus(); });
+      const li = el("li", {}, el("label", {}, c, el("span", {}, x.nama, x.ket ? el("small", {}, x.ket) : null), el("b", {}, gratis ? "Termasuk" : "+" + (x.tipe === "persen" ? x.harga + "%" : rp(x.harga)), x.satuan && !gratis ? el("small", {}, x.satuan) : null)));
+      if (x.tipe === "jumlah" && S.tambah[x.id]) { const n = el("input", { type: "number", min: 1, max: x.maks || 10, inputmode: "numeric", "aria-label": "Jumlah " + x.nama, style: "width:110px;margin:0 0 12px 32px" }); n.value = S.tambah[x.id]; n.addEventListener("change", () => { S.tambah[x.id] = Math.max(1, Math.min(x.maks || 10, parseInt(n.value, 10) || 1)); gambar(); }); li.append(n); }
+      return li;
+    }));
+    $("#rinci").replaceChildren(...h.b.flatMap(([a, v]) => [el("dt", {}, a), el("dd", {}, rp(v))]), el("dt", { class: "total" }, "Total"), el("dd", { class: "total", id: "total" }, rp(h.total)), el("dt", {}, "DP 50% untuk mulai"), el("dd", { id: "dp" }, rp(h.total / 2)));
+  }
+  const isi = (s) => $(s).value.trim();
+  const tgl = (v) => v ? new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(v + "T12:00:00")) : "belum pasti";
+  const kode = lama.kode || "UD" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Array.from(crypto.getRandomValues(new Uint8Array(3)), (x) => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[x % 31]).join("");
+  let teks = "";
+  function kirim() {
+    const kosong = ["#pemesan", "#wanita", "#pria"].filter((s) => { const k = !isi(s); $(s).setAttribute("aria-invalid", k); return k; });
+    $("#galat").hidden = !kosong.length; $("#galat").textContent = "Isi dulu nama pemesan dan nama kedua mempelai.";
+    if (kosong.length) return $(kosong[0]).focus();
+    const h = hitung();
+    teks = ["Halo" + (M.kontak ? " " + M.kontak : "") + ", saya ingin memesan undangan digital.", "", "Kode: " + kode, "Pemesan: " + isi("#pemesan"), "Mempelai: " + isi("#wanita") + " & " + isi("#pria"), "Tanggal acara: " + tgl($("#tanggal").value), "Desain: " + cari(TEMA, S.tema).nama, "", ...h.b.map(([a, v]) => a + ": " + rp(v)), "Total: " + rp(h.total) + (promo ? " (" + (P.label || "promo") + ")" : ""), "DP 50%: " + rp(h.total / 2), ...(isi("#catatan") ? ["", "Catatan: " + isi("#catatan")] : []), "", "Mohon info pembayaran DP-nya."].join("\n");
+    try { localStorage.setItem("pesanan-undangan", JSON.stringify({ kode, pemesan: isi("#pemesan"), wanita: isi("#wanita"), pria: isi("#pria"), tanggal: $("#tanggal").value, catatan: isi("#catatan"), tambah: S.tambah, tema: S.tema, paket: S.paket })); } catch (e) {}
+    $("#kode").textContent = kode; $("#ringkasan").hidden = true; $("#selesai").hidden = false; $("#selesai").focus(); $("#selesai").scrollIntoView({ block: "center" });
+    buka();
+  }
+  const buka = () => window.open("https://wa.me/" + M.wa + "?text=" + encodeURIComponent(teks), "_blank", "noopener");
+  $("#kirim").onclick = kirim; $("#ulang").onclick = buka; $("#form").onsubmit = (e) => { e.preventDefault(); kirim(); };
+  $("#salin").onclick = async () => { try { await navigator.clipboard.writeText(teks); $("#salin").textContent = "Tersalin"; } catch (e) { $("#salin").textContent = "Browser menolak menyalin"; } };
+  $("#ubah").onclick = () => { $("#ringkasan").hidden = false; $("#selesai").hidden = true; };
+  gambar();
+})();
+</script>
+</body>
+</html>

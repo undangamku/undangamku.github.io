@@ -29,7 +29,7 @@
   // Tidak tampil di dalam pratinjau halaman coba (iframe), karena tombol pesannya sudah ada di sampingnya.
   if (window.self === window.top && (K.wa || K.instagram)) {
     var desain = (K.desain || {})[q.get("tema")] || "";
-    var urlWA = "https://wa.me/" + K.wa + "?text=" + encodeURIComponent("Halo, saya tertarik dengan undangan digital" + (desain ? " desain " + desain : "") + ".");
+    var urlWA = "https://wa.me/" + K.wa + "?text=" + encodeURIComponent("Halo" + (K.kontak ? " " + K.kontak : "") + ", saya tertarik dengan undangan digital" + (desain ? " desain " + desain : "") + ".");
     var urlIG = "https://www.instagram.com/" + K.instagram + "/";
     var tombol = function (url, kelas, ikon, isi) { return '<a class="' + kelas + '" href="' + url + '" target="_blank" rel="noopener">' + ikon + "<span>" + isi + "</span></a>"; };
     var pesan = document.createElement("a");

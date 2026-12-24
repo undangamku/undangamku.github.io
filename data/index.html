@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data undangan · amsenter product</title>
+<meta name="description" content="Diisi setelah DP. Isian tersimpan otomatis di browser ini, jadi boleh dilanjutkan nanti.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%232B3520%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2270%22%20font-size%3D%2262%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E3BE85%22%20font-family%3D%22Georgia%2Cserif%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../jual.css">
+</head>
+<body>
+<header class="kepala">
+  <nav class="lebar nav" aria-label="Utama"><a href="../">amsenter product</a><span><a href="../katalog/">Desain</a><a href="../harga/">Harga</a><a href="../coba/">Coba</a></span></nav>
+  <div class="lebar judul"><h1>Data undangan</h1><p>Diisi setelah DP. Isian tersimpan otomatis di browser ini, jadi boleh dilanjutkan nanti.</p></div>
+</header>
+<main class="satu">
+  <form id="form" novalidate>
+    <section class="kotak"><h2>Mempelai wanita</h2><p>Tulis persis seperti yang ingin tampil, termasuk gelar.</p><div class="kolom lipat" data-orang="wanita"></div></section>
+    <section class="kotak"><h2>Mempelai pria</h2><div class="kolom lipat" data-orang="pria"></div></section>
+    <section class="kotak"><h2>Acara</h2><div id="acara"></div><button class="t garis" id="tambahAcara" type="button">Tambah acara</button></section>
+    <section class="kotak"><h2>Pilihan isi</h2><div class="kolom lipat">
+      <label>Nama yang disebut dulu<select name="urutan"><option>Wanita</option><option>Pria</option></select></label>
+      <label>Salam dan ayat<select name="agama"><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Umum</option></select></label>
+      <label>Batas konfirmasi kehadiran<input type="date" name="batasRSVP"></label>
+      <label>Maksimal tamu per undangan<input type="number" name="maksTamu" min="1" max="10" placeholder="2"></label>
+      <label class="penuh">Hashtag <small>(opsional)</small><input name="hashtag" maxlength="60"></label>
+    </div></section>
+    <details class="kotak"><summary>Amplop digital</summary><p>Lewati bila tidak dipakai. Nomor rekening ini akan terlihat oleh semua tamu.</p><div class="kolom lipat">
+      <label>Bank atau e-wallet<input name="bank" maxlength="40"></label><label>Nomor<input name="nomor" inputmode="numeric" maxlength="30" autocomplete="off"></label>
+      <label class="penuh">Atas nama<input name="atasNama" maxlength="60"></label><label class="penuh">Alamat kirim kado<textarea name="alamatKado" maxlength="250"></textarea></label></div></details>
+    <details class="kotak"><summary>Cerita dan musik</summary><div class="kolom">
+      <label class="penuh">Cerita singkat <small>(tahun, judul, satu atau dua kalimat per momen)</small><textarea name="cerita" maxlength="1200"></textarea></label>
+      <label class="penuh">Lagu <small>(bebas royalti, atau berkas yang Anda punya izinnya)</small><input name="musik" maxlength="160"></label></div></details>
+    <section class="kotak"><h2>Foto</h2><p>Kirim foto lewat Google Drive, atau di chat WhatsApp sebagai <b>Dokumen</b> supaya tidak buram.</p>
+      <label>Link Google Drive <small>(opsional)</small><input name="drive" type="url" inputmode="url" placeholder="https://drive.google.com/…"></label></section>
+    <section class="kotak"><h2>Kirim</h2>
+      <label class="centang"><input type="checkbox" name="benar"> <span>Nama, tanggal, jam, dan alamat di atas sudah saya periksa.</span></label>
+      <label class="centang"><input type="checkbox" name="portofolio"> <span>Hasilnya boleh dijadikan contoh, dengan nama dan data disamarkan. (opsional)</span></label>
+      <p class="galat" id="galat" role="alert" hidden></p>
+      <button class="t wa" id="kirim" type="submit" style="margin-top:12px">Kirim data lewat WhatsApp</button>
+      <button class="t garis" id="salin" type="button">Salin semua data</button>
+      <p class="bantu" id="status" role="status" style="margin:12px 0 0;text-align:center"></p>
+      <button class="hapus" id="kosongkan" type="button">Hapus isian dari browser ini</button>
+    </section>
+  </form>
+</main>
+<footer style="background:#2B3520;color:#DCE3D3;text-align:center;padding:26px 18px 34px;font:14.5px/1.6 Lato,system-ui,sans-serif">
+  <nav aria-label="Kaki halaman"><a href="../" style="display:inline-block;padding:8px 10px;color:inherit">Beranda</a><a href="../katalog/" style="display:inline-block;padding:8px 10px;color:inherit">Desain</a><a href="../harga/" style="display:inline-block;padding:8px 10px;color:inherit">Harga</a><a href="../coba/" style="display:inline-block;padding:8px 10px;color:inherit">Coba</a><a href="../pesan/" style="display:inline-block;padding:8px 10px;color:inherit">Pesan</a><a href="../data/" style="display:inline-block;padding:8px 10px;color:inherit">Isi data</a><a href="../syarat/" style="display:inline-block;padding:8px 10px;color:inherit">Syarat &amp; ketentuan</a></nav>
+  <p style="margin:8px 0 0">Data di undangan contoh adalah fiktif; foto pasangannya buatan AI.</p>
+</footer>
+<script>
+(() => {
+  const M = {"kontak":"Amrizal","wa":"6282363505352"}, TEMA = [{"id":"rustic-hutan","nama":"Rustic Hutan"},{"id":"gading-klasik","nama":"Gading Klasik"},{"id":"burgundy-anggur","nama":"Burgundy Anggur"},{"id":"navy-emas","nama":"Navy Emas"},{"id":"hitam-emas","nama":"Hitam Emas"},{"id":"sage-minimalis","nama":"Sage Minimalis"},{"id":"blush-romantis","nama":"Blush Romantis"},{"id":"terracotta-boho","nama":"Terracotta Boho"},{"id":"jawa-sogan","nama":"Jawa Sogan"},{"id":"lavender-lembut","nama":"Lavender Lembut"},{"id":"biru-laut","nama":"Biru Laut"},{"id":"botani-vintage","nama":"Botani Vintage"},{"id":"modern-monokrom","nama":"Modern Minimalis · Monokrom"},{"id":"modern-langit","nama":"Modern Minimalis · Langit"},{"id":"deco-hitam","nama":"Layar Emas · Hitam Emas"},{"id":"deco-zamrud","nama":"Layar Emas · Zamrud"},{"id":"islami-toska","nama":"Islami Arabesque · Toska Gading"},{"id":"islami-malam","nama":"Islami Arabesque · Malam Biru"},{"id":"nusantara-sogan","nama":"Nusantara Klasik · Sogan"},{"id":"nusantara-keraton","nama":"Nusantara Klasik · Keraton"},{"id":"editorial-merah","nama":"Editorial Majalah · Merah Cetak"},{"id":"editorial-kobalt","nama":"Editorial Majalah · Biru Kobalt"}], KUNCI = "data-undangan", $ = (s, a = document) => a.querySelector(s);
+  const baca = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } };
+  const psn = baca("pesanan-undangan"), coba = baca("coba-undangan"), D = baca(KUNCI), form = $("#form");
+  const kolom = (nama, teks, o = {}) => { const l = document.createElement("label"); if (o.penuh) l.className = "penuh"; l.append(teks); if (o.ket) { const s = document.createElement("small"); s.textContent = " (" + o.ket + ")"; l.append(s); }
+    const i = document.createElement(o.pilih ? "select" : o.panjang ? "textarea" : "input"); i.name = nama; if (o.pilih) o.pilih.forEach((x) => i.add(new Option(x))); else { if (!o.panjang) i.type = o.tipe || "text"; i.maxLength = o.maks || 100; if (o.contoh) i.placeholder = o.contoh; } if (o.wajib) i.dataset.wajib = teks; l.append(i); return l; };
+  [["wanita", "Putri"], ["pria", "Putra"]].forEach(([k, a]) => $('[data-orang="' + k + '"]').append(
+    kolom(k + ".panggilan", "Nama panggilan", { wajib: 1, maks: 30 }), kolom(k + ".lengkap", "Nama lengkap", { wajib: 1 }), kolom(k + ".ayah", "Nama ayah", { wajib: 1 }), kolom(k + ".ibu", "Nama ibu", { wajib: 1 }), kolom(k + ".anakKe", a + " ke-", { ket: "opsional", contoh: "pertama" }), kolom(k + ".ig", "Instagram", { ket: "opsional" })));
+  let acara = Array.isArray(D.acara) && D.acara.length ? D.acara : [{ nama: "Akad Nikah", tanggal: psn.tanggal || "" }, { nama: "Resepsi", tanggal: psn.tanggal || "" }];
+  const FA = [["nama", "Nama acara", { wajib: 1, penuh: 1 }], ["tanggal", "Tanggal", { wajib: 1, tipe: "date" }], ["zona", "Zona waktu", { pilih: ["WIB", "WITA", "WIT"] }], ["mulai", "Mulai", { wajib: 1, tipe: "time" }], ["selesai", "Selesai", { tipe: "time" }], ["tempat", "Nama tempat", { wajib: 1, penuh: 1 }], ["alamat", "Alamat lengkap", { wajib: 1, penuh: 1, panjang: 1, maks: 250 }], ["maps", "Link Google Maps", { penuh: 1, tipe: "url", ket: "opsional", maks: 300 }], ["ket", "Keterangan", { penuh: 1, ket: "opsional", contoh: "hanya untuk keluarga, atau pembagian sesi" }]];
+  const bacaAcara = () => [...document.querySelectorAll(".acara")].map((b) => Object.fromEntries(FA.map(([n]) => [n, $("[name$='." + n + "']", b).value.trim()])));
+  function gambarAcara() {
+    $("#acara").replaceChildren(...acara.map((a, n) => { const b = document.createElement("div"), g = document.createElement("div"); b.className = "acara"; g.className = "kolom"; FA.forEach(([k, t, o]) => { const l = kolom("acara" + n + "." + k, t, o), i = l.querySelector("input,select,textarea"); if (a[k]) i.value = a[k]; g.append(l); }); b.append(g);
+      if (acara.length > 1) { const h = document.createElement("button"); h.type = "button"; h.className = "hapus"; h.textContent = "Hapus acara ini"; h.onclick = () => { acara = bacaAcara(); acara.splice(n, 1); gambarAcara(); simpan(); }; b.append(h); } return b; }));
+  }
+  gambarAcara();
+  $("#tambahAcara").onclick = () => { acara = bacaAcara().concat({ tanggal: psn.tanggal || "" }); gambarAcara(); simpan(); $("[name='acara" + (acara.length - 1) + ".nama']").focus(); };
+  const biasa = () => [...form.elements].filter((e) => e.name && !e.name.startsWith("acara"));
+  const awal = { "wanita.panggilan": psn.wanita || (coba.wanita || {}).panggilan, "pria.panggilan": psn.pria || (coba.pria || {}).panggilan };
+  biasa().forEach((e) => { const v = (D.isi || {})[e.name] ?? awal[e.name]; if (v == null) return; if (e.type === "checkbox") e.checked = v === true && e.name !== "benar"; else e.value = v; });
+  document.querySelectorAll("details").forEach((d) => { d.open = [...d.querySelectorAll("input,textarea")].some((i) => i.value); });
+  let tunda; const simpan = () => { clearTimeout(tunda); tunda = setTimeout(() => tulis(true), 400); };
+  const tulis = (kabar) => { try { localStorage.setItem(KUNCI, JSON.stringify({ isi: Object.fromEntries(biasa().map((e) => [e.name, e.type === "checkbox" ? e.checked : e.value])), acara: bacaAcara() })); if (kabar) $("#status").textContent = "Tersimpan di browser ini."; } catch (e) { $("#status").textContent = "Browser ini tidak mengizinkan penyimpanan. Jangan tutup halaman sebelum mengirim."; } };
+  form.addEventListener("input", (e) => { if (e.target.value) e.target.removeAttribute("aria-invalid"); simpan(); });
+  const f = (n) => { const e = form.elements[n]; return e ? e.value.trim() : ""; };
+  const tgl = (v) => v ? new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(v + "T12:00:00")) : "";
+  function teks() {
+    const b = ["*DATA UNDANGAN*" + (psn.kode ? " " + psn.kode : "")], t = TEMA.find((x) => x.id === (psn.tema || coba.tema)), isi = (l, v) => v && b.push(l + ": " + v); isi("Desain", t && t.nama);
+    ["wanita", "pria"].forEach((k) => { b.push("", "*Mempelai " + k + "*"); isi("Panggilan", f(k + ".panggilan")); isi("Lengkap", f(k + ".lengkap")); isi(k === "wanita" ? "Putri ke-" : "Putra ke-", f(k + ".anakKe")); isi("Ayah", f(k + ".ayah")); isi("Ibu", f(k + ".ibu")); isi("Instagram", f(k + ".ig")); });
+    bacaAcara().forEach((a, n) => { b.push("", "*Acara " + (n + 1) + ": " + a.nama + "*"); isi("Tanggal", tgl(a.tanggal)); isi("Jam", a.mulai && a.mulai + (a.selesai ? "-" + a.selesai : "") + " " + a.zona); isi("Tempat", a.tempat); isi("Alamat", a.alamat); isi("Maps", a.maps); isi("Keterangan", a.ket); });
+    b.push("", "*Pilihan isi*"); isi("Disebut dulu", f("urutan")); isi("Salam/ayat", f("agama")); isi("Batas RSVP", tgl(f("batasRSVP"))); isi("Maks. tamu", f("maksTamu")); isi("Hashtag", f("hashtag"));
+    if (f("nomor") || f("alamatKado")) { b.push("", "*Amplop digital*"); isi("Bank", f("bank")); isi("Nomor", f("nomor")); isi("Atas nama", f("atasNama")); isi("Alamat kado", f("alamatKado")); }
+    if (f("cerita") || f("musik")) { b.push(""); isi("*Cerita*", f("cerita")); isi("*Lagu*", f("musik")); }
+    b.push(""); isi("Foto", f("drive") || "dikirim di chat ini"); b.push("Portofolio: " + (form.elements.portofolio.checked ? "boleh, disamarkan" : "tidak")); return b.join("\n");
+  }
+  const salin = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } };
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const kurang = [...form.querySelectorAll("[data-wajib]")].filter((i) => { const k = !i.value.trim(); i.setAttribute("aria-invalid", k); return k; }), g = $("#galat");
+    if (kurang.length || !form.elements.benar.checked) { g.hidden = false; g.textContent = kurang.length ? "Masih ada " + kurang.length + " isian wajib yang kosong, mulai dari “" + kurang[0].dataset.wajib + "”." : "Centang dulu bahwa datanya sudah Anda periksa."; (kurang[0] || form.elements.benar).focus(); return; }
+    g.hidden = true; clearTimeout(tunda); tulis(false); const t = teks(), url = "https://wa.me/" + M.wa + "?text=", penuh = encodeURIComponent(t), pendek = penuh.length > 3500;
+    // Pesan yang sangat panjang bisa terpotong di tautan WhatsApp: buka chat kosong, isinya ditempel dari salinan
+    const s = salin(t); window.open(url + (pendek ? encodeURIComponent("Halo" + (M.kontak ? " " + M.kontak : "") + ", ini data undangan kami" + (psn.kode ? " (" + psn.kode + ")" : "") + ":\n") : penuh), "_blank", "noopener");
+    s.then((ok) => { $("#status").textContent = !pendek ? "Tekan kirim di WhatsApp, lalu susulkan fotonya." : ok ? "Datanya sudah tersalin. Tempel di chat WhatsApp yang terbuka, lalu kirim." : "Datanya panjang. Tekan “Salin semua data”, lalu tempel di chat WhatsApp."; });
+  };
+  $("#salin").onclick = async () => { $("#status").textContent = await salin(teks()) ? "Semua data tersalin." : "Browser menolak menyalin. Gunakan tombol kirim."; };
+  let yakin = false; $("#kosongkan").onclick = () => { if (!yakin) { yakin = true; $("#kosongkan").textContent = "Tekan sekali lagi untuk menghapus"; return; } clearTimeout(tunda); localStorage.removeItem(KUNCI); location.reload(); };
+})();
+</script>
+</body>
+</html>

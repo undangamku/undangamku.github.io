@@ -1,0 +1,44 @@
+/* Gaya bersama halaman pesan, data, dan syarat */
+*{box-sizing:border-box;min-width:0} [hidden]{display:none!important}
+body{margin:0;background:#F4EFE6;color:#2B2219;font:16px/1.55 Lato,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,48px)} h2{font-size:28px}
+.kepala{background:#1C2314 url(demo/assets/lukisan/nasturtium-gelap.jpg) 50% 35%/cover;color:#F8F1DF;position:relative}
+.kepala::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,30,16,.92),rgba(24,30,16,.62))}
+.kepala>*{position:relative}
+.lebar{max-width:1060px;margin:0 auto;padding:0 18px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px;font-weight:700;font-size:15px}
+.nav a{padding:10px;text-decoration:none} .nav a:hover{text-decoration:underline} .nav>a{font:600 22px/1 "Cormorant Garamond",Georgia,serif;padding-left:0}
+.judul{padding-top:18px;padding-bottom:34px} .judul p{margin:8px 0 0;color:#EFE6CF;max-width:38em}
+.dua{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start;padding-top:26px;padding-bottom:50px}
+.satu{max-width:760px;margin:0 auto;padding:26px 18px 50px}
+.kotak{background:#FFFDF9;border:1px solid #E6DCC8;border-radius:16px;padding:20px;margin-bottom:16px}
+.kotak>h2{margin-bottom:14px} .kotak>p{margin:0 0 14px;color:#5d4e3d}
+.kolom{display:grid;grid-template-columns:1fr 1fr;gap:14px} .penuh{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:700;color:#4d4031} label small,.bantu{font-weight:400;font-size:13.5px;color:#6E5C49}
+input:not([type=checkbox],[type=radio]),select,textarea{display:block;width:100%;margin-top:5px;font:400 16px/1.4 Lato,system-ui,sans-serif;padding:11px 12px;border:1px solid #CDBB9C;border-radius:11px;background:#fff;color:#2B2219;min-height:46px}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #A06A2C;border-color:#A06A2C}
+[aria-invalid=true]{border-color:#9E1B1F!important;box-shadow:0 0 0 1px #9E1B1F}
+.galat{color:#9E1B1F;font-weight:700;font-size:14.5px;margin:10px 0 0}
+.t{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:14px 18px;border-radius:999px;font-weight:700;background:#2B3520;color:#fff}
+.t.wa{background:#167A40} .t.garis{background:#fff;color:#2B3520;border:1px solid #2B3520;margin-top:10px}
+a:focus-visible,button:focus-visible,.t:focus-visible,summary:focus-visible{outline:3px solid #A06A2C;outline-offset:3px}
+.pilih{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pilih button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 6px;border:1px solid #CDBB9C;border-radius:12px;background:#fff;font-weight:700}
+.pilih button small{display:block;font-weight:400;color:#6E5C49} .pilih button[aria-pressed=true]{background:#2B3520;color:#fff;border-color:#2B3520} .pilih button[aria-pressed=true] small{color:#DCE3D3}
+.tambah b{text-align:right} .tambah{list-style:none;margin:0;padding:0} .tambah li{border-top:1px solid #EFE6D6} .tambah li:first-child{border:0}
+.tambah label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px 0;font-size:15px;cursor:pointer} .tambah small{display:block}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;margin:1px 0 0;accent-color:#2B3520;flex:none}
+.centang{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;padding:7px 0;color:inherit}
+.ringkas{position:sticky;top:14px} .ringkas .des{display:flex;gap:14px;align-items:center;margin-bottom:14px} .ringkas img{width:74px;aspect-ratio:500/900;object-fit:cover;border-radius:10px;border:3px solid #1d1a17;background:#ddd}
+.ringkas .des b{display:block;font-size:17px;line-height:1.3} .ringkas dl{display:grid;grid-template-columns:1fr auto;gap:7px 0;margin:0 0 16px;font-size:15px} .ringkas dt{padding-right:14px} .ringkas dd{margin:0;text-align:right} .ringkas .total{font-weight:700;font-size:19px;border-top:1px solid #E6DCC8;padding-top:10px}
+.ringkas .kecil{font-size:13.5px;color:#6E5C49;margin:12px 0 0;text-align:center}
+.lanjut{margin:14px 0 20px;padding-left:22px} .lanjut li{margin-bottom:9px}
+details.kotak summary{cursor:pointer;font:600 28px/1.1 "Cormorant Garamond",Georgia,serif} details.kotak[open] summary{margin-bottom:14px}
+.acara{border:1px solid #E6DCC8;border-radius:14px;padding:14px;margin-bottom:12px} .hapus{all:unset;cursor:pointer;color:#9E1B1F;font-weight:700;font-size:14px;padding:8px 0;margin-top:6px}
+.syarat{padding:0;margin:0;list-style:none;counter-reset:s} .syarat li{counter-increment:s;padding:16px 0 16px 46px;border-top:1px solid #DDD0B8;position:relative} .syarat li:first-child{border:0} .syarat li::before{content:counter(s);position:absolute;left:0;top:10px;font:600 30px/1.2 "Cormorant Garamond",Georgia,serif;color:#9E1B1F} .syarat h3{font-size:23px;margin-bottom:3px} .syarat p{margin:0;color:#4d4031}
+footer{background:#2B3520;color:#DCE3D3;text-align:center;padding:26px 18px 34px;font-size:14.5px} footer a{display:inline-block;padding:8px 10px}
+@media (max-width:860px){.dua{grid-template-columns:1fr;gap:0} .ringkas{position:static}}
+@media (max-width:460px){.kotak{padding:17px 15px} .nav{font-size:14px} .nav a{padding:10px 7px} .nav>a{font-size:19px} .kolom.lipat{grid-template-columns:1fr}}

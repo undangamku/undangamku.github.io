@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Undangan pernikahan digital">
 <meta property="og:description" content="6 gaya desain dalam 22 pilihan warna. Coba dengan nama Anda berdua, lalu pesan lewat WhatsApp.">
-<meta property="og:url" content="https://amsenter-hub.github.io/">
-<meta property="og:image" content="https://amsenter-hub.github.io/og.jpg">
+<meta property="og:url" content="https://amsenter-hub.github.io/undanganku/">
+<meta property="og:image" content="https://amsenter-hub.github.io/undanganku/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -67,7 +67,13 @@
   .paket li+li{border-top:1px solid #E8DBC0}
   .paket h3{font-size:27px;line-height:1.1} .paket strong{font-size:20px;white-space:nowrap}
   .paket s{font-weight:400;font-size:14px;color:#6E5C49;margin-right:8px}
-  .harga .t{background:#F8F1DF;color:#2B2219}
+  .harga .t{background:#F8F1DF;color:#2B2219;margin:0 6px 8px 0} .harga .t.garis{background:none;color:#F8F1DF;border:1px solid #F8F1DF}
+  .layar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .layar img{display:block;width:100%;aspect-ratio:375/700;object-fit:cover;object-position:top;border:6px solid #1d1a17;border-radius:26px;background:#ddd}
+  .layar h3{font-size:25px;margin:14px 0 2px} .layar p{margin:0;font-size:15px;color:#5d4e3d}
+  .juga{margin:26px 0 0!important}
+  .tj h2{margin-bottom:20px} .tj details{border-top:1px solid #D8C9AC} .tj details:last-child{border-bottom:1px solid #D8C9AC}
+  .tj summary{cursor:pointer;padding:15px 2px;font-weight:700;font-size:17px} .tj details p{margin:0;padding:0 2px 17px;max-width:44em;color:#4d4031}
   .tanya{padding:20px 20px 0} footer{text-align:center;color:#6E5C49;font-size:14px;padding:34px 20px 46px}
 
   @media (max-width:860px){
@@ -84,6 +90,7 @@
     .gaya a{aspect-ratio:4/5;border-radius:12px} .gaya img{top:8%;width:54%;border-width:4px;border-radius:16px}
     .gaya span{padding:46px 11px 11px;font-size:13px} .gaya b{font-size:21px}
     .cara{grid-template-columns:1fr 1fr;gap:0 18px}
+    .layar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;gap:14px;scroll-padding:20px} .layar li{flex:0 0 62%;scroll-snap-align:start}
     .harga{margin-top:36px;padding:46px 0}
     .paket li{grid-template-columns:1fr auto;padding:14px 16px} .paket span{grid-column:1/-1;grid-row:2;font-size:14.5px}
   }
@@ -119,13 +126,25 @@
     </div>
   </div></section>
 
+  <section class="bagian" id="isi"><div class="lebar">
+    <h2>Yang dilihat tamu Anda</h2>
+    <p>Undangan dibuka dari satu link di HP, tanpa memasang aplikasi.</p>
+    <ul class="layar">
+      <li><img src="foto/mempelai.jpg" alt="Tampilan profil mempelai" loading="lazy"><h3>Kedua mempelai</h3><p>Foto, nama lengkap, dan nama orang tua.</p></li>
+      <li><img src="foto/acara.jpg" alt="Tampilan waktu dan tempat acara" loading="lazy"><h3>Waktu &amp; tempat</h3><p>Tombol Google Maps dan simpan ke kalender.</p></li>
+      <li><img src="foto/galeri.jpg" alt="Tampilan galeri foto" loading="lazy"><h3>Galeri</h3><p>Foto Anda, bisa diketuk untuk diperbesar.</p></li>
+      <li><img src="foto/rsvp.jpg" alt="Tampilan formulir kehadiran" loading="lazy"><h3>Kehadiran &amp; ucapan</h3><p>Tamu mengisi jumlah yang datang dan doanya.</p></li>
+    </ul>
+    <p class="juga">Ada juga nama tamu di tiap undangan, hitung mundur, amplop digital, musik, dan halaman admin untuk mengirim undangan ke daftar tamu. <a href="harga/">Lihat isi tiap paket</a></p>
+  </div></section>
+
   <section class="bagian"><div class="lebar">
     <h2>Cara pesan</h2>
     <ol class="cara">
       <li><h3>Coba</h3><p>Ketik nama berdua, lalu pilih desain dan warnanya.</p></li>
-      <li><h3>Pesan</h3><p>Kirim pilihan Anda lewat WhatsApp, lengkapi data acara, dan bayar DP 50%.</p></li>
-      <li><h3>Periksa</h3><p>Undangan selesai dalam 2 sampai 5 hari kerja, sesuai paket. Anda periksa dan minta revisi.</p></li>
-      <li><h3>Kirim</h3><p>Setelah disetujui, bagikan link-nya ke tamu lewat WhatsApp.</p></li>
+      <li><h3>Pesan</h3><p>Pilih paket, kirim pesanan lewat WhatsApp, lalu bayar DP 50%.</p></li>
+      <li><h3>Isi data</h3><p>Lengkapi formulir dan kirim foto. Draf jadi dalam 2 sampai 5 hari kerja, sesuai paket.</p></li>
+      <li><h3>Bagikan</h3><p>Periksa drafnya, minta revisi bila perlu, lunasi, lalu kirim ke tamu.</p></li>
     </ol>
   </div></section>
 
@@ -137,7 +156,19 @@
       <li><h3>Premium</h3><span>Paling lengkap untuk kebanyakan pasangan</span><strong data-harga="199000">Rp199.000</strong></li>
       <li><h3>Eksklusif</h3><span>Disesuaikan penuh dengan gaya Anda</span><strong data-harga="349000">Rp349.000</strong></li>
     </ul>
-    <a class="t" href="harga/">Lihat isi tiap paket</a>
+    <a class="t" href="pesan/">Pesan sekarang</a> <a class="t garis" href="harga/">Bandingkan paket</a>
+  </div></section>
+
+  <section class="bagian"><div class="lebar tj">
+    <h2>Yang sering ditanyakan</h2>
+    <details><summary>Berapa lama undangan bisa diakses?</summary><p>Sesuai masa aktif paket. Setelah itu biasanya tetap bisa dibuka sebagai kenang-kenangan, tetapi tidak lagi kami jamin.</p></details>
+    <details><summary>Apakah bisa dicoba dulu?</summary><p>Bisa. Buka halaman Coba, isi nama dan foto Anda, lalu lihat hasilnya langsung.</p></details>
+    <details><summary>Bagaimana cara bayarnya?</summary><p>DP 50% di awal, sisanya setelah undangan Anda setujui. Nomor pembayaran kami kirim lewat WhatsApp setelah pesanan masuk.</p></details>
+    <details><summary>Kapan undangannya jadi?</summary><p>2 sampai 5 hari kerja sesuai paket, dihitung sejak data dan foto lengkap kami terima. Ada pilihan pengerjaan kilat 24 jam.</p></details>
+    <details><summary>Kalau ada yang salah, bisa diubah?</summary><p>Bisa, sesuai jatah revisi paket. Di luar itu Rp15.000 per perubahan.</p></details>
+    <details><summary>Data tamu kami disimpan di mana?</summary><p>Di Google Sheet milik Anda sendiri. Kami tidak menyimpan salinannya setelah serah terima, kecuali Anda minta untuk bantuan teknis.</p></details>
+    <details><summary>Bagaimana cara mengirim ke tamu?</summary><p>Setiap tamu mendapat link dengan namanya. Di paket Premium ke atas, Anda dan pasangan bisa mengirim langsung lewat WhatsApp dari halaman admin.</p></details>
+    <details><summary>Bisa pakai lagu favorit kami?</summary><p>Kami hanya memasang musik yang boleh dipakai: lagu bebas royalti atau berkas yang Anda punya izinnya.</p></details>
   </div></section>
 
   <div class="tanya" id="tanya"><section class="kontak" aria-label="Pesan atau tanya">
@@ -154,10 +185,13 @@
   </style>
   <h2>Mau pesan atau tanya dulu?</h2>
   <p>Hubungi kami lewat WhatsApp atau Instagram.</p>
-  <div><a class="wa" href="https://wa.me/6282363505352?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20undangan%20digital." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-1 1.6-.9 2.5.1 1 .5 2 1.1 2.8 1.1 1.7 2.7 3.1 4.5 3.8.5.2 1.1.4 1.7.5.6.1 1.3.1 1.9 0 .7-.2 1.3-.6 1.7-1.2.2-.4.2-.8.2-1.200-.1-.1-.2-.200-.500-.300Z"/></svg><span>WhatsApp<small>0823-6350-5352</small></span></a><a href="https://www.instagram.com/am_senter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram<small>@am_senter</small></span></a></div>
+  <div><a class="wa" href="https://wa.me/6282363505352?text=Halo%20Amrizal%2C%20saya%20ingin%20bertanya%20tentang%20undangan%20digital." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-1 1.6-.9 2.5.1 1 .5 2 1.1 2.8 1.1 1.7 2.7 3.1 4.5 3.8.5.2 1.1.4 1.7.5.6.1 1.3.1 1.9 0 .7-.2 1.3-.6 1.7-1.2.2-.4.2-.8.2-1.200-.1-.1-.2-.200-.500-.300Z"/></svg><span>WhatsApp<small>0823-6350-5352</small></span></a><a href="https://www.instagram.com/am_senter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram<small>@am_senter</small></span></a></div>
 </section></div>
 </main>
-<footer>Data di undangan contoh adalah fiktif; foto pasangannya buatan AI.</footer>
+<footer style="background:#2B3520;color:#DCE3D3;text-align:center;padding:26px 18px 34px;font:14.5px/1.6 Lato,system-ui,sans-serif">
+  <nav aria-label="Kaki halaman"><a href="" style="display:inline-block;padding:8px 10px;color:inherit">Beranda</a><a href="katalog/" style="display:inline-block;padding:8px 10px;color:inherit">Desain</a><a href="harga/" style="display:inline-block;padding:8px 10px;color:inherit">Harga</a><a href="coba/" style="display:inline-block;padding:8px 10px;color:inherit">Coba</a><a href="pesan/" style="display:inline-block;padding:8px 10px;color:inherit">Pesan</a><a href="data/" style="display:inline-block;padding:8px 10px;color:inherit">Isi data</a><a href="syarat/" style="display:inline-block;padding:8px 10px;color:inherit">Syarat &amp; ketentuan</a></nav>
+  <p style="margin:8px 0 0">Data di undangan contoh adalah fiktif; foto pasangannya buatan AI.</p>
+</footer>
 <script>
   // Promo dari alat/harga.json: hanya berlaku bila aktif dan belum lewat tanggalnya
   (function () {
