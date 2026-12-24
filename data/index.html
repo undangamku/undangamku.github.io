@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data undangan · amsenter product</title>
-<meta name="description" content="Isi setelah membayar DP. Isian tersimpan otomatis di browser ini, jadi bisa Anda lanjutkan nanti.">
+<meta name="description" content="Diisi setelah bayar DP. Isiannya tersimpan di browser ini, jadi bisa dilanjutkan nanti.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%23101C6B%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2270%22%20font-size%3D%2262%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E5B95F%22%20font-family%3D%22Georgia%2Cserif%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
@@ -13,11 +13,11 @@
 <body>
 <header class="kepala">
   <nav class="lebar nav" aria-label="Utama"><a href="../">amsenter product</a><span><a href="../katalog/">Desain</a><a href="../harga/">Harga</a><a href="../coba/">Coba</a></span></nav>
-  <div class="lebar judul"><h1>Data undangan</h1><p>Isi setelah membayar DP. Isian tersimpan otomatis di browser ini, jadi bisa Anda lanjutkan nanti.</p></div>
+  <div class="lebar judul"><h1>Data undangan</h1><p>Diisi setelah bayar DP. Isiannya tersimpan di browser ini, jadi bisa dilanjutkan nanti.</p></div>
 </header>
 <main class="satu">
   <form id="form" novalidate>
-    <section class="kotak"><h2>Mempelai wanita</h2><p>Tulis persis seperti yang ingin ditampilkan, lengkap dengan gelar bila ada.</p><div class="kolom lipat" data-orang="wanita"></div></section>
+    <section class="kotak"><h2>Mempelai wanita</h2><p>Tulis persis seperti yang mau ditampilkan, termasuk gelar kalau ada.</p><div class="kolom lipat" data-orang="wanita"></div></section>
     <section class="kotak"><h2>Mempelai pria</h2><div class="kolom lipat" data-orang="pria"></div></section>
     <section class="kotak"><h2>Acara</h2><div id="acara"></div><button class="t garis" id="tambahAcara" type="button">Tambah acara</button></section>
     <section class="kotak"><h2>Isi undangan</h2><div class="kolom lipat">
@@ -27,21 +27,21 @@
       <label>Maksimal tamu per undangan<input type="number" name="maksTamu" min="1" max="10" placeholder="2"></label>
       <label class="penuh">Hashtag <small>(opsional)</small><input name="hashtag" maxlength="60"></label>
     </div></section>
-    <details class="kotak"><summary>Amplop digital</summary><p>Lewati bila tidak dipakai. Semua tamu bisa melihat nomor rekening ini.</p><div class="kolom lipat">
+    <details class="kotak"><summary>Amplop digital</summary><p>Lewati kalau tidak dipakai. Nomor rekening ini bisa dilihat semua tamu.</p><div class="kolom lipat">
       <label>Bank atau e-wallet<input name="bank" maxlength="40"></label><label>Nomor<input name="nomor" inputmode="numeric" maxlength="30" autocomplete="off"></label>
       <label class="penuh">Atas nama<input name="atasNama" maxlength="60"></label><label class="centang penuh"><input type="checkbox" name="qris"> <span>Pakai QRIS. Gambarnya saya kirim di chat.</span></label><label class="penuh">Alamat kirim kado<textarea name="alamatKado" maxlength="250"></textarea></label></div></details>
-    <details class="kotak"><summary>Pelengkap undangan</summary><p>Boleh dikosongkan. Video, siaran langsung, dan musik hanya ada di paket Premium dan Eksklusif.</p><div class="kolom">
+    <details class="kotak"><summary>Pelengkap undangan</summary><p>Boleh dikosongkan. Video, siaran langsung, cerita, dan musik hanya ada di paket Eksklusif.</p><div class="kolom">
       <label class="penuh">Dress code <small>(misalnya: batik, warna cokelat dan krem)</small><input name="dresscode" maxlength="120"></label>
       <label class="penuh">Turut mengundang <small>(satu nama atau keluarga per baris)</small><textarea name="turut" maxlength="600"></textarea></label>
       <label class="penuh">Link video <small>(YouTube)</small><input name="video" type="url" inputmode="url" maxlength="300"></label>
       <label class="penuh">Link siaran langsung <small>(boleh menyusul)</small><input name="siaran" type="url" inputmode="url" maxlength="300"></label>
       <label class="penuh">Cerita singkat <small>(tahun, judul, satu atau dua kalimat per momen)</small><textarea name="cerita" maxlength="1200"></textarea></label>
       <label class="penuh">Lagu <small>(bebas royalti, atau berkas yang Anda punya izinnya)</small><input name="musik" maxlength="160"></label></div></details>
-    <section class="kotak"><h2>Foto</h2><p>Kirim foto lewat Google Drive, atau di chat WhatsApp sebagai Dokumen supaya tidak buram.</p>
+    <section class="kotak"><h2>Foto</h2><p>Kirim lewat Google Drive. Bisa juga di chat WhatsApp, tapi pilih Dokumen supaya tidak buram.</p>
       <label>Link Google Drive <small>(opsional)</small><input name="drive" type="url" inputmode="url" placeholder="https://drive.google.com/…"></label></section>
     <section class="kotak"><h2>Kirim</h2>
-      <label class="centang"><input type="checkbox" name="benar"> <span>Nama, tanggal, jam, dan alamat di atas sudah saya periksa.</span></label>
-      <label class="centang"><input type="checkbox" name="portofolio"> <span>Undangan ini boleh dijadikan contoh, dengan nama dan data disamarkan (opsional).</span></label>
+      <label class="centang"><input type="checkbox" name="benar"> <span>Nama, tanggal, jam, dan alamat di atas sudah saya cek.</span></label>
+      <label class="centang"><input type="checkbox" name="portofolio"> <span>Undangan ini boleh dijadikan contoh, asal nama dan datanya disamarkan (opsional).</span></label>
       <p class="galat" id="galat" role="alert" hidden></p>
       <button class="t wa" id="kirim" type="submit" style="margin-top:12px">Kirim data lewat WhatsApp</button>
       <button class="t garis" id="salin" type="button">Salin semua data</button>
@@ -50,9 +50,9 @@
     </section>
   </form>
 </main>
-<footer style="background:#142378;color:#E9EDFF;text-align:center;padding:26px 18px 34px;font:14.5px/1.6 "Hanken Grotesk",system-ui,sans-serif">
+<footer style="background:#142378;color:#E9EDFF;text-align:center;padding:26px 18px 34px;font:14.5px/1.6 'Hanken Grotesk',system-ui,sans-serif">
   <nav aria-label="Kaki halaman"><a href="../" style="display:inline-block;padding:8px 10px;color:inherit">Beranda</a><a href="../katalog/" style="display:inline-block;padding:8px 10px;color:inherit">Desain</a><a href="../harga/" style="display:inline-block;padding:8px 10px;color:inherit">Harga</a><a href="../coba/" style="display:inline-block;padding:8px 10px;color:inherit">Coba</a><a href="../pesan/" style="display:inline-block;padding:8px 10px;color:inherit">Pesan</a><a href="../data/" style="display:inline-block;padding:8px 10px;color:inherit">Isi data</a><a href="../syarat/" style="display:inline-block;padding:8px 10px;color:inherit">Syarat &amp; ketentuan</a></nav>
-  <p style="margin:8px 0 0">Nama dan acara di undangan contoh hanya rekaan. Fotonya hanya untuk contoh.</p>
+  <p style="margin:8px 0 0">Nama dan acara di undangan contoh hanya karangan, fotonya juga sekadar contoh.</p>
 </footer>
 <script>
 (() => {
@@ -95,13 +95,13 @@
   form.onsubmit = (e) => {
     e.preventDefault();
     const kurang = [...form.querySelectorAll("[data-wajib]")].filter((i) => { const k = !i.value.trim(); i.setAttribute("aria-invalid", k); return k; }), g = $("#galat");
-    if (kurang.length || !form.elements.benar.checked) { g.hidden = false; g.textContent = kurang.length ? "Masih ada " + kurang.length + " isian wajib yang kosong, mulai dari \"" + kurang[0].dataset.wajib + "\"." : "Centang dulu pernyataan bahwa datanya sudah Anda periksa."; (kurang[0] || form.elements.benar).focus(); return; }
+    if (kurang.length || !form.elements.benar.checked) { g.hidden = false; g.textContent = kurang.length ? "Masih ada " + kurang.length + " isian wajib yang kosong, mulai dari \"" + kurang[0].dataset.wajib + "\"." : "Centang dulu bahwa datanya sudah dicek."; (kurang[0] || form.elements.benar).focus(); return; }
     g.hidden = true; clearTimeout(tunda); tulis(false); const t = teks(), url = "https://wa.me/" + M.wa + "?text=", penuh = encodeURIComponent(t), pendek = penuh.length > 3500;
     // Pesan yang sangat panjang bisa terpotong di tautan WhatsApp: buka chat kosong, isinya ditempel dari salinan
     const s = salin(t); window.open(url + (pendek ? encodeURIComponent("Halo" + (M.kontak ? " " + M.kontak : "") + ", ini data undangan kami" + (psn.kode ? " (" + psn.kode + ")" : "") + ":\n") : penuh), "_blank", "noopener");
     s.then((ok) => { $("#status").textContent = !pendek ? "Tekan kirim di WhatsApp, lalu susulkan fotonya." : ok ? "Datanya sudah tersalin. Tempel di chat WhatsApp yang terbuka, lalu kirim." : "Datanya panjang. Tekan tombol Salin semua data, lalu tempel di chat WhatsApp."; });
   };
-  $("#salin").onclick = async () => { $("#status").textContent = await salin(teks()) ? "Semua data tersalin." : "Datanya gagal disalin. Pakai tombol Kirim data lewat WhatsApp."; };
+  $("#salin").onclick = async () => { $("#status").textContent = await salin(teks()) ? "Semua data tersalin." : "Gagal disalin. Pakai tombol Kirim data lewat WhatsApp saja."; };
   let yakin = false; $("#kosongkan").onclick = () => { if (!yakin) { yakin = true; $("#kosongkan").textContent = "Tekan sekali lagi untuk menghapus"; return; } clearTimeout(tunda); localStorage.removeItem(KUNCI); location.reload(); };
 })();
 </script>

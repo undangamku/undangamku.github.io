@@ -26,7 +26,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #142378;border-color:#
 .t{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:14px 18px;border-radius:999px;font-weight:700;background:#142378;color:#fff}
 .t.wa{background:#167A40} .t.garis{background:#fff;color:#142378;border:1px solid #142378;margin-top:10px}
 a:focus-visible,button:focus-visible,.t:focus-visible,summary:focus-visible{outline:3px solid #142378;outline-offset:3px}
-.pilih{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pilih{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .pilih button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 6px;border:1px solid #8F97C4;border-radius:12px;background:#fff;font-weight:700}
 .pilih button small{display:block;font-weight:400;color:#2A346F} .pilih button[aria-pressed=true]{background:#142378;color:#fff;border-color:#142378} .pilih button[aria-pressed=true] small{color:#E9EDFF}
 .tambah b{text-align:right} .tambah{list-style:none;margin:0;padding:0} .tambah li{border-top:1px solid #D5DAF0} .tambah li:first-child{border:0}

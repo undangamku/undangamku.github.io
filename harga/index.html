@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paket &amp; harga undangan digital</title>
-<meta name="description" content="Tiga paket undangan digital, sekali bayar untuk 12 bulan. Pesan lewat WhatsApp.">
+<meta name="description" content="Paket undangan digital Rp79.000 dan Rp159.000. Bayar sekali, aktif 12 bulan.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -21,7 +21,7 @@
   .nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
   .nav a{padding:8px 15px;border-radius:999px;border:1px solid #8F97C4;text-decoration:none;font-size:13.5px;font-weight:700;background:#FFFFFF}
   .promo{max-width:620px;margin:16px auto 0;background:#9E1B1F;color:#fff;border-radius:12px;padding:10px 14px;text-align:center;font-weight:700}
-  .kartu-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;align-items:stretch}
+  .kartu-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,400px));justify-content:center;gap:16px;margin-top:22px;align-items:stretch}
   .kartu{position:relative;background:#FFFFFF;border:1px solid #D5DAF0;border-radius:18px;padding:24px 20px 20px;display:flex;flex-direction:column}
   .kartu.populer{border:2px solid #142378;box-shadow:0 18px 40px rgba(16,28,107,.12)}
   .pita{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#142378;color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
@@ -36,7 +36,7 @@
   .t.garis{background:#fff;color:#142378;border:1px solid #142378}
   .t.wa{background:#167A40}
   .gulir{overflow-x:auto;border-top:1px solid #D5DAF0}
-  table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
   th,td{padding:10px 12px;border-bottom:1px solid #D5DAF0;text-align:center;vertical-align:top}
   th:first-child,td:first-child{text-align:left;width:38%}
   thead th{font:400 17px Gloock,Georgia,serif;background:#F1F3FC}
@@ -47,12 +47,13 @@
   .tambahan{list-style:none;margin:0;padding:0 16px 12px}
   .tambahan li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px dashed #D5DAF0}
   .tambahan small{display:block;font-weight:400;color:#2A346F;font-size:12.5px}
-  .tambahan b{white-space:nowrap;text-align:right}
+  .tambahan b{flex:none;white-space:nowrap;text-align:right}
   details.tj{background:#FFFFFF;border:1px solid #D5DAF0;border-radius:12px;margin:0 auto 10px;max-width:720px}
   details.tj summary{cursor:pointer;padding:13px 16px;font-weight:700}
   details.tj p{margin:0;padding:0 16px 14px;color:#2A346F}
   footer{text-align:center;color:#2A346F;font-size:13px;padding:34px 18px 50px}
   @media (max-width:860px){
+    th,td{padding:9px 8px;font-size:13.5px} thead th{font-size:16px}
     .kartu-wrap{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto;gap:22px}
     .untuk{min-height:0}
   }
@@ -61,9 +62,9 @@
 <body>
 <header>
   <h1>Paket &amp; harga</h1>
-  <p class="sub">Sekali bayar untuk 12 bulan, tanpa biaya bulanan.</p>
+  <p class="sub">Bayar sekali untuk 12 bulan, tidak ada biaya bulanan.</p>
   <p class="promo" id="promo" hidden></p>
-  <nav class="nav"><a href="../">Beranda</a><a href="../coba/">Coba dengan nama Anda</a><a href="../katalog/">Semua desain</a></nav>
+  <nav class="nav"><a href="../">Beranda</a><a href="../coba/">Coba pakai nama sendiri</a><a href="../katalog/">Semua desain</a></nav>
 </header>
 
 <main class="bungkus">
@@ -71,8 +72,8 @@
   <p class="bayar" id="bayar"></p>
 
   <div class="lipatan">
-    <details class="tj"><summary>Bandingkan semua fitur</summary><div class="gulir"><table id="tabel"></table></div></details>
-    <details class="tj"><summary>Layanan tambahan</summary><ul class="tambahan" id="tambahan"></ul></details>
+    <details class="tj"><summary>Bandingkan isinya</summary><div class="gulir"><table id="tabel"></table></div></details>
+    <details class="tj"><summary>Tambahan yang bisa dipesan</summary><ul class="tambahan" id="tambahan"></ul></details>
     <div id="tj"></div>
   </div>
   <section class="kontak" aria-label="Pesan atau tanya">
@@ -89,15 +90,15 @@
   </style>
   <h2>Mau pesan atau tanya dulu?</h2>
   <p>Chat kami di WhatsApp atau Instagram.</p>
-  <div><a class="wa" href="https://wa.me/6282363505352?text=Halo%20Amrizal%2C%20saya%20ingin%20bertanya%20tentang%20undangan%20digital." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-1 1.6-.9 2.5.1 1 .5 2 1.1 2.8 1.1 1.7 2.7 3.1 4.5 3.8.5.2 1.1.4 1.7.5.6.1 1.3.1 1.9 0 .7-.2 1.3-.6 1.7-1.2.2-.4.2-.8.2-1.200-.1-.1-.2-.200-.500-.300Z"/></svg><span>WhatsApp<small>0823-6350-5352</small></span></a><a href="https://www.instagram.com/am_senter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram<small>@am_senter</small></span></a></div>
+  <div><a class="wa" href="https://wa.me/6282363505352?text=Halo%20Amrizal%2C%20saya%20mau%20tanya%20soal%20undangan%20digital." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.7.7-1 1.6-.9 2.5.1 1 .5 2 1.1 2.8 1.1 1.7 2.7 3.1 4.5 3.8.5.2 1.1.4 1.7.5.6.1 1.3.1 1.9 0 .7-.2 1.3-.6 1.7-1.2.2-.4.2-.8.2-1.200-.1-.1-.2-.200-.500-.300Z"/></svg><span>WhatsApp<small>0823-6350-5352</small></span></a><a href="https://www.instagram.com/am_senter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram<small>@am_senter</small></span></a></div>
 </section>
 </main>
 
-<footer id="kaki">Harga bisa berubah. Yang berlaku untuk Anda adalah harga saat pesanan dikonfirmasi.</footer>
+<footer id="kaki">Harga bisa berubah, tapi pesanan yang sudah kami konfirmasi tetap memakai harga waktu itu.</footer>
 
 <script>
 (() => {
-  const H = {"promo":{"aktif":false,"label":"Promo pembukaan","persen":20,"sampai":"2027-01-31"},"paket":[{"id":"basic","nama":"Basic","harga":79000,"untuk":"Untuk undangan tanpa foto","tanpaFoto":true,"fitur":["6 gaya desain, 22 pilihan warna","Tanpa foto, hiasan sesuai gaya","Nama tamu di setiap undangan","Konfirmasi hadir (RSVP) & ucapan tamu","Amplop digital, QRIS & alamat kado","Dress code & turut mengundang","Revisi 1×","Aktif 12 bulan","Selesai 2 hari kerja"]},{"id":"premium","nama":"Premium","harga":149000,"untuk":"Dengan foto, musik, dan kirim lewat WhatsApp","populer":true,"fitur":["Semua fitur Basic","Sampai 10 foto + 2 foto profil","Halaman admin untuk berdua: daftar tamu & kirim WhatsApp","QR check-in tamu di hari H","Video & link siaran langsung","Daftar tamu bisa dari dan ke Excel","Jam resepsi bisa berbeda per tamu","Musik latar","Gambar pratinjau WhatsApp dengan nama & tanggal","Revisi 3×","Aktif 12 bulan","Selesai 3 hari kerja"]},{"id":"eksklusif","nama":"Eksklusif","harga":299000,"untuk":"Warna dan hurufnya mengikuti permintaan Anda","fitur":["Semua fitur Premium","Warna & huruf disesuaikan","Sampai 20 foto + cerita bergambar","Versi kedua (ngunduh mantu / kota lain) termasuk","Revisi 5×","Aktif 12 bulan","Selesai 5 hari kerja"]}],"tabel":[["Desain","6 gaya, 22 warna","6 gaya, 22 warna","6 gaya, warna/huruf disesuaikan"],["Foto","tanpa foto","10 foto + 2 profil","20 foto + cerita bergambar"],["Nama tamu di undangan",true,true,true],["Animasi pembuka sesuai gaya, hitung mundur, Maps, simpan ke kalender",true,true,true],["RSVP & ucapan",true,true,true],["Amplop digital, QRIS & alamat kado",true,true,true],["Dress code & turut mengundang",true,true,true],["Video & link siaran langsung",false,true,true],["Admin daftar tamu + kirim WhatsApp",false,true,true],["QR check-in tamu di hari H",false,true,true],["Sesi resepsi (jam berbeda per tamu)",false,true,true],["Versi kedua (ngunduh mantu / kota lain)",false,"+Rp50.000",true],["Musik latar",false,true,true],["Gambar pratinjau WhatsApp","bawaan","nama & tanggal","nama & tanggal"],["Revisi","1×","3×","5×"],["Masa aktif link","12 bulan","12 bulan","12 bulan"],["Waktu pengerjaan","2 hari kerja","3 hari kerja","5 hari kerja"]],"tambahan":[{"id":"versi2","nama":"Versi kedua (ngunduh mantu / acara di kota lain)","harga":50000,"tipe":"tetap","paket":{"basic":"tidak","premium":"ya","eksklusif":"termasuk"}},{"id":"domain","nama":"Domain sendiri (mis. namaanda.my.id)","harga":25000,"tipe":"tetap","ket":"Jasa pemasangan. Harga domain dibayar terpisah sesuai penyedia.","paket":{"basic":"ya","premium":"ya","eksklusif":"ya"}},{"id":"tamu","nama":"Input daftar tamu oleh kami","harga":25000,"tipe":"jumlah","satuan":"per 200 nama","maks":10,"paket":{"basic":"tidak","premium":"ya","eksklusif":"ya"}},{"id":"revisi","nama":"Revisi tambahan","harga":15000,"tipe":"jumlah","satuan":"per perubahan","maks":10,"paket":{"basic":"ya","premium":"ya","eksklusif":"ya"}},{"id":"kilat","nama":"Pengerjaan kilat (24 jam)","harga":50,"tipe":"persen","ket":"+50% dari total paket & tambahan.","paket":{"basic":"ya","premium":"ya","eksklusif":"ya"}}],"pembayaran":"DP 50% di awal, pelunasan setelah Anda menyetujui undangannya.","tanyaJawab":[["Berapa lama undangan bisa diakses?","12 bulan untuk semua paket. Setelah itu link biasanya masih bisa dibuka sebagai kenang-kenangan, tetapi tidak lagi kami jamin."],["Apakah bisa dicoba dulu?","Bisa. Isi nama dan foto Anda di halaman Coba, hasilnya langsung terlihat."],["Bagaimana cara bayarnya?","DP 50% di awal, sisanya setelah Anda menyetujui undangannya. Nomor pembayaran kami kirim lewat WhatsApp begitu pesanan masuk."],["Kapan undangannya jadi?","2 sampai 5 hari kerja, tergantung paket, sejak data dan foto lengkap kami terima. Kalau mendesak, ada pengerjaan kilat 24 jam dengan tambahan 50%."],["Kalau ada yang salah, bisa diubah?","Bisa, sebanyak jatah revisi paket Anda. Di luar jatah itu Rp15.000 per perubahan."],["Data tamu kami disimpan di mana?","Di Google Sheet milik Anda sendiri. Kami tidak menyimpan salinannya setelah serah terima, kecuali Anda minta untuk bantuan teknis."],["Bagaimana cara mengirim ke tamu?","Setiap tamu mendapat link dengan namanya sendiri. Mulai paket Premium, Anda dan pasangan bisa mengirimnya lewat WhatsApp dari halaman admin."],["Bagaimana cara kerja QR check-in?","Undangan tiap tamu memuat QR berisi namanya. Penerima tamu memindainya dengan kamera HP biasa, lalu menekan Sudah datang. Tidak ada aplikasi yang perlu dipasang, tetapi HP-nya harus tersambung internet. Fitur ini ada di paket Premium dan Eksklusif."],["Bisa pakai lagu favorit kami?","Bisa kalau Anda punya izin pakainya. Kalau tidak, kami pasangkan lagu bebas royalti."]]};
+  const H = {"promo":{"aktif":false,"label":"Promo pembukaan","persen":20,"sampai":"2027-01-31"},"paket":[{"id":"basic","nama":"Basic","harga":79000,"untuk":"Desain sesuai template, sudah dengan foto","fitur":["Pilih dari 6 gaya dan 22 warna","Sampai 10 foto + 2 foto profil","Nama tamu di setiap undangan","Konfirmasi hadir (RSVP) dan ucapan tamu","Amplop digital, QRIS, dan alamat kado","Dress code dan turut mengundang","Revisi 1 kali","Aktif 12 bulan","Selesai 3 hari kerja"]},{"id":"eksklusif","nama":"Eksklusif","harga":159000,"untuk":"Warna dan huruf disesuaikan, fiturnya lengkap","fitur":["Semua isi paket Basic","Warna dan huruf sesuai permintaan","Sampai 20 foto dan cerita bergambar","Versi kedua untuk ngunduh mantu atau acara di kota lain","Halaman admin untuk berdua: daftar tamu dan kirim WhatsApp","Daftar tamu bisa dari dan ke Excel","QR check-in di hari H","Jam resepsi bisa beda per tamu","Musik, video, dan link siaran langsung","Gambar pratinjau WhatsApp dengan nama dan tanggal","Revisi 5 kali","Aktif 12 bulan","Selesai 5 hari kerja"]}],"tabel":[["Desain","6 gaya, 22 warna","6 gaya, warna dan huruf bisa diganti"],["Foto","10 foto + 2 profil","20 foto + cerita bergambar"],["Nama tamu di undangan",true,true],["Animasi pembuka, hitung mundur, Maps, simpan ke kalender",true,true],["RSVP dan ucapan",true,true],["Amplop digital, QRIS, dan alamat kado",true,true],["Dress code dan turut mengundang",true,true],["Musik latar",false,true],["Video dan link siaran langsung",false,true],["Admin daftar tamu dan kirim WhatsApp",false,true],["QR check-in di hari H",false,true],["Jam resepsi beda per tamu",false,true],["Versi kedua (ngunduh mantu atau kota lain)",false,true],["Gambar pratinjau WhatsApp","bawaan","nama dan tanggal"],["Revisi","1 kali","5 kali"],["Masa aktif link","12 bulan","12 bulan"],["Waktu pengerjaan","3 hari kerja","5 hari kerja"]],"tambahan":[{"id":"domain","nama":"Domain sendiri (misalnya namaanda.my.id)","harga":25000,"tipe":"tetap","ket":"Ini ongkos pasangnya. Domainnya dibayar terpisah ke penyedia.","paket":{"basic":"ya","eksklusif":"ya"}},{"id":"tamu","nama":"Daftar tamu kami yang ketik","harga":25000,"tipe":"jumlah","satuan":"per 200 nama","maks":10,"paket":{"basic":"tidak","eksklusif":"ya"}},{"id":"revisi","nama":"Revisi tambahan","harga":15000,"tipe":"jumlah","satuan":"per perubahan","maks":10,"paket":{"basic":"ya","eksklusif":"ya"}},{"id":"kilat","nama":"Pengerjaan kilat (24 jam)","harga":50,"tipe":"persen","ket":"Dihitung dari total paket dan tambahan.","paket":{"basic":"ya","eksklusif":"ya"}}],"pembayaran":"DP 50% di awal, sisanya setelah undangannya Anda setujui.","tanyaJawab":[["Apa bedanya Basic dan Eksklusif?","Basic memakai desain yang sudah jadi. Kami tinggal mengisi nama, acara, dan foto Anda. Kalau mau ganti warna atau huruf, ambil Eksklusif. Di situ juga ada musik, video, QR check-in, dan halaman admin untuk mengirim undangan."],["Undangannya aktif berapa lama?","12 bulan untuk kedua paket. Setelah itu link biasanya masih bisa dibuka, tapi tidak kami jamin lagi."],["Bisa dicoba dulu?","Bisa, di halaman Coba. Begitu nama dan fotonya diisi, hasilnya langsung kelihatan."],["Bayarnya bagaimana?","DP 50% dulu, sisanya setelah undangannya Anda setujui. Nomor pembayaran kami kirim lewat WhatsApp begitu pesanan masuk."],["Jadinya berapa lama?","Basic 3 hari kerja, Eksklusif 5 hari kerja, dihitung sejak data dan foto lengkap. Kalau buru-buru, bisa kami kerjakan dalam 24 jam dengan tambahan 50%."],["Kalau ada yang salah, bisa diubah?","Bisa lewat revisi. Basic dapat 1 kali, Eksklusif 5 kali. Lebih dari itu Rp15.000 per perubahan."],["Data tamunya disimpan di mana?","Di Google Sheet Anda sendiri. Kami tidak menyimpan salinannya setelah serah terima, kecuali Anda minta bantuan teknis."],["Cara mengirim ke tamu bagaimana?","Tiap tamu punya link dengan namanya sendiri. Di paket Eksklusif, Anda dan pasangan bisa mengirimnya lewat WhatsApp dari halaman admin."],["QR check-in itu apa?","Di undangan tiap tamu ada QR berisi namanya. Waktu datang, penerima tamu memindainya pakai kamera HP lalu menekan Sudah datang. HP-nya harus tersambung internet, tapi tidak perlu aplikasi khusus. Fitur ini hanya ada di Eksklusif."],["Bisa pakai lagu favorit kami?","Di paket Eksklusif bisa, asal Anda punya izin pakainya. Kalau tidak ada, kami pasangkan lagu bebas royalti."]]};
   const TEMA = [{"id":"rustic-hutan","nama":"Rustic Hutan","mode":"gelap"},{"id":"gading-klasik","nama":"Gading Klasik","mode":"terang"},{"id":"burgundy-anggur","nama":"Burgundy Anggur","mode":"gelap"},{"id":"navy-emas","nama":"Navy Emas","mode":"gelap"},{"id":"hitam-emas","nama":"Hitam Emas","mode":"gelap"},{"id":"sage-minimalis","nama":"Sage Minimalis","mode":"terang"},{"id":"blush-romantis","nama":"Blush Romantis","mode":"terang"},{"id":"terracotta-boho","nama":"Terracotta Boho","mode":"terang"},{"id":"jawa-sogan","nama":"Jawa Sogan","mode":"terang"},{"id":"lavender-lembut","nama":"Lavender Lembut","mode":"terang"},{"id":"biru-laut","nama":"Biru Laut","mode":"terang"},{"id":"botani-vintage","nama":"Botani Vintage","mode":"terang"},{"id":"modern-monokrom","nama":"Modern Minimalis · Monokrom","mode":"terang"},{"id":"modern-langit","nama":"Modern Minimalis · Langit","mode":"terang"},{"id":"deco-hitam","nama":"Layar Emas · Hitam Emas","mode":"gelap"},{"id":"deco-zamrud","nama":"Layar Emas · Zamrud","mode":"gelap"},{"id":"islami-toska","nama":"Islami Arabesque · Toska Gading","mode":"terang"},{"id":"islami-malam","nama":"Islami Arabesque · Malam Biru","mode":"gelap"},{"id":"nusantara-sogan","nama":"Nusantara Klasik · Sogan","mode":"terang"},{"id":"nusantara-keraton","nama":"Nusantara Klasik · Keraton","mode":"gelap"},{"id":"editorial-merah","nama":"Editorial Majalah · Merah Cetak","mode":"terang"},{"id":"editorial-kobalt","nama":"Editorial Majalah · Biru Kobalt","mode":"terang"}];
   const MEREK = {"nama":"","wa":"6282363505352"};
   const $ = (s) => document.querySelector(s);
@@ -122,7 +123,7 @@
       el("h3", {}, p.nama), el("p", { class: "untuk" }, p.untuk || ""),
       el("p", { class: "harga" }, promoBerlaku ? el("s", {}, rp(p.harga)) : null, rp(hargaPaket(p))),
       el("ul", {}, (p.fitur || []).map((f) => el("li", {}, f))),
-      el("a", { class: "t" + (p.populer ? "" : " garis"), href: "../pesan/?paket=" + p.id }, "Pesan " + p.nama)));
+      el("a", { class: "t" + (p.populer || !PAKET.some((x) => x.populer) ? "" : " garis"), href: "../pesan/?paket=" + p.id }, "Pesan " + p.nama)));
   });
 
   // ---------- Tabel ----------
@@ -134,7 +135,7 @@
   // ---------- Layanan tambahan ----------
   TAMBAH.forEach((t) => {
     const a = t.paket || {}, bisa = PAKET.filter((p) => (a[p.id] || "ya") === "ya").map((p) => p.nama), gratis = PAKET.filter((p) => a[p.id] === "termasuk").map((p) => p.nama);
-    const ket = [t.ket, bisa.length < PAKET.length ? "Untuk paket " + bisa.join(" & ") + "." : "", gratis.length ? "Sudah termasuk di " + gratis.join(" & ") + "." : ""].filter(Boolean).join(" ");
+    const ket = [t.ket, bisa.length < PAKET.length ? "Khusus paket " + bisa.join(" & ") + "." : "", gratis.length ? "Sudah termasuk di " + gratis.join(" & ") + "." : ""].filter(Boolean).join(" ");
     $("#tambahan").append(el("li", {}, el("span", {}, t.nama, ket ? el("small", {}, ket) : null), el("b", {}, "+" + (t.tipe === "persen" ? t.harga + "%" : rp(t.harga)), t.satuan ? el("small", {}, t.satuan) : null)));
   });
 
@@ -143,9 +144,9 @@
   if (MEREK.nama) $("#kaki").prepend(el("strong", { style: "display:block;color:#101C6B;margin-bottom:4px" }, MEREK.nama));
 })();
 </script>
-<footer style="background:#142378;color:#E9EDFF;text-align:center;padding:26px 18px 34px;font:14.5px/1.6 "Hanken Grotesk",system-ui,sans-serif">
+<footer style="background:#142378;color:#E9EDFF;text-align:center;padding:26px 18px 34px;font:14.5px/1.6 'Hanken Grotesk',system-ui,sans-serif">
   <nav aria-label="Kaki halaman"><a href="../" style="display:inline-block;padding:8px 10px;color:inherit">Beranda</a><a href="../katalog/" style="display:inline-block;padding:8px 10px;color:inherit">Desain</a><a href="../harga/" style="display:inline-block;padding:8px 10px;color:inherit">Harga</a><a href="../coba/" style="display:inline-block;padding:8px 10px;color:inherit">Coba</a><a href="../pesan/" style="display:inline-block;padding:8px 10px;color:inherit">Pesan</a><a href="../data/" style="display:inline-block;padding:8px 10px;color:inherit">Isi data</a><a href="../syarat/" style="display:inline-block;padding:8px 10px;color:inherit">Syarat &amp; ketentuan</a></nav>
-  <p style="margin:8px 0 0">Nama dan acara di undangan contoh hanya rekaan. Fotonya hanya untuk contoh.</p>
+  <p style="margin:8px 0 0">Nama dan acara di undangan contoh hanya karangan, fotonya juga sekadar contoh.</p>
 </footer>
 </body>
 </html>
