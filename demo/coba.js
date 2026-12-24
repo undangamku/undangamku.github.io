@@ -39,7 +39,7 @@
     lencana.classList.add("ada-pesan");
     var ajak = document.createElement("section");
     ajak.className = "ajakan-demo"; ajak.setAttribute("aria-label", "Pesan undangan seperti ini");
-    ajak.innerHTML = "<h2>Suka undangan ini?</h2><p>Pesan atau tanya dulu ke kami.</p>" +
+    ajak.innerHTML = "<h2>Cocok dengan desain ini?</h2><p>Pesan sekarang, atau tanya dulu lewat chat.</p>" +
       (K.wa ? tombol(urlWA, "wa", K.ikonWA, "WhatsApp " + K.nomor) : "") + (K.instagram ? tombol(urlIG, "ig", K.ikonIG, "Instagram @" + K.instagram) : "");
     var utama = document.querySelector("main"); if (utama) utama.appendChild(ajak);
   }

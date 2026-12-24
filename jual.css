@@ -38,7 +38,7 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;margin:1px 0 0;acc
 .lanjut{margin:14px 0 20px;padding-left:22px} .lanjut li{margin-bottom:9px}
 details.kotak summary{cursor:pointer;font:600 28px/1.1 "Cormorant Garamond",Georgia,serif} details.kotak[open] summary{margin-bottom:14px}
 .acara{border:1px solid #E6DCC8;border-radius:14px;padding:14px;margin-bottom:12px} .hapus{all:unset;cursor:pointer;color:#9E1B1F;font-weight:700;font-size:14px;padding:8px 0;margin-top:6px}
-.syarat{padding:0;margin:0;list-style:none;counter-reset:s} .syarat li{counter-increment:s;padding:16px 0 16px 46px;border-top:1px solid #DDD0B8;position:relative} .syarat li:first-child{border:0} .syarat li::before{content:counter(s);position:absolute;left:0;top:10px;font:600 30px/1.2 "Cormorant Garamond",Georgia,serif;color:#9E1B1F} .syarat h3{font-size:23px;margin-bottom:3px} .syarat p{margin:0;color:#4d4031}
+.syarat{padding:0;margin:0;list-style:none;counter-reset:s} .syarat li{counter-increment:s;padding:16px 0 16px 46px;border-top:1px solid #DDD0B8;position:relative} .syarat li:first-child{border:0} .syarat li::before{content:counter(s);position:absolute;left:0;top:10px;font:600 30px/1.2 "Cormorant Garamond",Georgia,serif;color:#9E1B1F} .syarat h2{font-size:23px;margin-bottom:3px} .syarat p{margin:0;color:#4d4031}
 footer{background:#2B3520;color:#DCE3D3;text-align:center;padding:26px 18px 34px;font-size:14.5px} footer a{display:inline-block;padding:8px 10px}
 @media (max-width:860px){.dua{grid-template-columns:1fr;gap:0} .ringkas{position:static}}
 @media (max-width:460px){.kotak{padding:17px 15px} .nav{font-size:14px} .nav a{padding:10px 7px} .nav>a{font-size:19px} .kolom.lipat{grid-template-columns:1fr}}
